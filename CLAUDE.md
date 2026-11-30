@@ -82,7 +82,7 @@
 - `research/`, `research/screens/` — дослідження та скріншоти
 - `research/research.md` — зведення дослідження (кроки 03–06)
 - `research/bryhel-flow.html` — покроковий user flow по bryhel.com; скріни в `research/screens/bryhel-flow/`
-- `landing/index.html` — HTML-прототип лендінгу за ТЗ (угорською, екрани ТЗ 1–13, форма замовлення на першому екрані), окремий від ресерчу (без бічного навігатора, але є в `_nav/tree.js`); палітра як на bryhel.com (одна версія), заголовки шрифтом Roslindale Text (`landing/assets/fonts/`, наданий замовником); `?intro=0` вимикає інтро; `landing/assets/photos/` — фото продукту, `landing/assets/crops/` — кадровані, `landing/assets/users/` — фото користувачів для відгуків (з `~/Desktop/offers/Noviolan/User photo`)
+- `landing/index.html` — HTML-прототип лендінгу за ТЗ (угорською, екрани ТЗ 1–13, форма замовлення на першому екрані), окремий від ресерчу (без бічного навігатора, але є в `_nav/tree.js`); 2 версії: 1 — палітра bryhel.com, 2 — основний фон #E7BDB7; перемикач унизу або `?v=1|2`, заголовки шрифтом Roslindale Text (`landing/assets/fonts/`, наданий замовником); `?intro=0` вимикає інтро; `landing/assets/photos/` — фото продукту, `landing/assets/crops/` — кадровані, `landing/assets/users/` — фото користувачів для відгуків (з `~/Desktop/offers/Noviolan/User photo`)
 - `research/notes/` — нотатки досліджень (`03-competitors.md` — конкуренти, `04-matrix.md` — матриця, `05-benchmark.md` — бенчмарк, `06-patterns.md` — UX-патерни)
 - `.nojekyll` — потрібен, щоб GitHub Pages віддавав теки з `_` на початку (інакше зникне навігатор)
 - Інші теки наперед не створюються — кожна заводиться на тому кроці, коли вона знадобиться.
