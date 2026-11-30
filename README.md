@@ -20,7 +20,10 @@
 | [_nav/tree.js](./_nav/tree.js) | Дерево сторінок, реєстр сторінок для навігатора |
 | [_nav/nav.js](./_nav/nav.js) · [_nav/nav.css](./_nav/nav.css) | Скрипт і стилі навігатора |
 | [research/](./research/) | Дослідження |
+| [research/research.md](./research/research.md) | **Зведення дослідження**: конкуренти, бенчмарк, патерн, гіпотези |
+| [research/research.html](./research/research.html) · [на Pages](https://natocheiev.github.io/Noviolan-web/research/research.html) | Зведення дослідження як сторінка з таблицями і скрінами |
 | [research/notes/03-competitors.md](./research/notes/03-competitors.md) | Конкуренти: ХАРД / СОФТ / АСПІРАЦІЙНІ + головний референс Bryhel |
 | [research/notes/04-matrix.md](./research/notes/04-matrix.md) | Матриця 5 конкурентів за 5 осями + патерни, відмінності, питання до PM |
 | [research/notes/05-benchmark.md](./research/notes/05-benchmark.md) | Бенчмарк виміру «Омолодження: чи видно одразу»: 8 критеріїв, 5 продуктів, механізми для MVP |
+| [research/notes/06-patterns.md](./research/notes/06-patterns.md) | 5 UX-патернів для ключової задачі + вибір під наш контекст |
 | [research/screens/](./research/screens/) | Скріни сторінок конкурентів і бенчмарку (`bench-*`), Playwright: `--fold`, `--fold-clean`, `--full` |

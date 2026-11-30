@@ -10,5 +10,8 @@
  * Гілка з'являється разом зі своєю першою сторінкою.
  */
 window.NAV_TREE = [
-  { title: "Старт", href: "index.html" }
+  { title: "Старт", href: "index.html" },
+  { branch: "Ресерч", children: [
+    { title: "Дослідження", href: "research/research.html" }
+  ]}
 ];

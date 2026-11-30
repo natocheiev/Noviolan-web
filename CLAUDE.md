@@ -2,6 +2,8 @@
 
 **Репо:** https://github.com/natocheiev/Noviolan-web · **Сайт (GitHub Pages):** https://natocheiev.github.io/Noviolan-web/
 
+**Висновки ресерчу — у `research/research.md`** (HTML-версія: `research/research.html`).
+
 > Бриф живий: його доповнюють поступово. Позначки:
 > ✅ підтверджено замовником · 🟡 припущення за замовчуванням (можна змінити) · ❓ ще не відомо, потрібна відповідь.
 
@@ -70,7 +72,8 @@
 - `index.html` — стартова сторінка репо
 - `_nav/` — навігатор (`tree.js` — дерево сторінок, `nav.js` — скрипт, `nav.css` — стилі)
 - `research/`, `research/screens/` — дослідження та скріншоти
-- `research/notes/` — нотатки досліджень (`03-competitors.md` — конкуренти, `04-matrix.md` — матриця, `05-benchmark.md` — бенчмарк)
+- `research/research.md` — зведення дослідження (кроки 03–06)
+- `research/notes/` — нотатки досліджень (`03-competitors.md` — конкуренти, `04-matrix.md` — матриця, `05-benchmark.md` — бенчмарк, `06-patterns.md` — UX-патерни)
 - `.nojekyll` — потрібен, щоб GitHub Pages віддавав теки з `_` на початку (інакше зникне навігатор)
 - Інші теки наперед не створюються — кожна заводиться на тому кроці, коли вона знадобиться.
 
