@@ -19,5 +19,8 @@
 | [CLAUDE.md](./CLAUDE.md) | Бриф продукту, правила роботи, навігатор, імена |
 | [_nav/tree.js](./_nav/tree.js) | Дерево сторінок, реєстр сторінок для навігатора |
 | [_nav/nav.js](./_nav/nav.js) · [_nav/nav.css](./_nav/nav.css) | Скрипт і стилі навігатора |
-| [research/](./research/) | Дослідження (поки порожньо) |
-| [research/screens/](./research/screens/) | Скріншоти для досліджень (поки порожньо) |
+| [research/](./research/) | Дослідження |
+| [research/notes/03-competitors.md](./research/notes/03-competitors.md) | Конкуренти: ХАРД / СОФТ / АСПІРАЦІЙНІ + головний референс Bryhel |
+| [research/notes/04-matrix.md](./research/notes/04-matrix.md) | Матриця 5 конкурентів за 5 осями + патерни, відмінності, питання до PM |
+| [research/notes/05-benchmark.md](./research/notes/05-benchmark.md) | Бенчмарк виміру «Омолодження: чи видно одразу»: 8 критеріїв, 5 продуктів, механізми для MVP |
+| [research/screens/](./research/screens/) | Скріни сторінок конкурентів і бенчмарку (`bench-*`), Playwright: `--fold`, `--fold-clean`, `--full` |
