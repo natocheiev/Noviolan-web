@@ -4,336 +4,456 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Noviolan — дослідження</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <script src="../_nav/nav.js" data-root="../"></script>
 <style>
   :root {
-    --bg: #0f1012;
-    --surface: #17181b;
-    --surface-2: #1e2024;
-    --line: #2a2c31;
-    --text: #e7e7ea;
-    --muted: #9a9ca3;
-    --accent: #c9a7ff;
-    --ok: #7fd1a0;
-    --warn: #f2c66d;
-    --bad: #f28b82;
+    --ink: #1c1c1c;
+    --ink-soft: #5b564a;
+    --cream: #fffef2;
+    --greige: #c5c2b8;
+    --sand: #f6efe2;
+    --sand-2: #ece2cf;
+    --peach: #ebc8b6;
+    --copper: #b0623a;
+    --line: rgba(28, 28, 28, .18);
+    --serif: "Cormorant Garamond", Georgia, serif;
+    --sans: Inter, Helvetica, Arial, sans-serif;
   }
   * { box-sizing: border-box; }
-  html { background: var(--bg); }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-  main { max-width: 1180px; padding: 48px 56px 96px; }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  h1 { font-size: 34px; line-height: 1.2; margin: 0 0 8px; letter-spacing: -0.01em; }
-  h2 {
-    font-size: 24px; margin: 72px 0 6px; padding-top: 24px;
-    border-top: 1px solid var(--line); letter-spacing: -0.01em;
-  }
-  h2 .num { color: var(--muted); font-weight: 400; margin-right: 8px; }
-  h3 { font-size: 17px; margin: 36px 0 12px; }
-  p { margin: 0 0 12px; }
-  .lead { color: var(--muted); font-size: 16px; max-width: 760px; }
-  .toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 0; padding: 0; list-style: none; }
-  .toc a {
-    display: inline-block; padding: 6px 12px; border: 1px solid var(--line);
-    border-radius: 999px; color: var(--text); font-size: 13px;
-  }
-  .toc a:hover { border-color: var(--accent); text-decoration: none; }
+  html { scroll-behavior: smooth; background: var(--sand); }
+  body { margin: 0; color: var(--ink); background: var(--sand); font: 400 15px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  img { max-width: 100%; display: block; }
 
-  .callout {
-    background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent);
-    border-radius: 8px; padding: 14px 18px; margin: 20px 0; max-width: 860px;
+  /* ---------- floating top bar ---------- */
+  .bar {
+    position: sticky; top: 8px; z-index: 50; margin: 8px 8px 0;
+    background: rgba(28,28,28,.95); color: var(--cream); border-radius: 6px;
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    padding: 14px 32px;
   }
-  .callout.warn { border-left-color: var(--warn); }
-  .callout strong { color: #fff; }
+  .bar .brand { font: 600 20px/1 var(--sans); letter-spacing: .01em; text-decoration: none; }
+  .bar nav { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+  .bar nav a { font-size: 12.5px; letter-spacing: .02em; text-transform: uppercase; text-decoration: none; opacity: .9; }
+  .bar nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
+  .bar .pill { border: 1px solid var(--cream); border-radius: 999px; padding: 7px 18px; }
 
-  .table-wrap { overflow-x: auto; margin: 16px 0 8px; border: 1px solid var(--line); border-radius: 10px; }
+  /* ---------- layout ---------- */
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 64px; }
+  section { position: relative; scroll-margin-top: 84px; }
+  body, table, .display, .h2, .h3 { font-variant-numeric: lining-nums; }
+  .eyebrow { font: 500 12px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
+  .display { font: 500 clamp(44px, 6vw, 88px)/0.98 var(--serif); letter-spacing: -0.02em; margin: 0; }
+  .h2 { font: 500 clamp(38px, 4.6vw, 64px)/1.02 var(--serif); letter-spacing: -0.015em; margin: 12px 0 20px; }
+  .h3 { font: 500 30px/1.1 var(--serif); margin: 0 0 12px; }
+  .mark { background: var(--ink); color: var(--cream); padding: 0 .14em; border-radius: 6px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .lead { font-size: 16px; color: var(--ink-soft); max-width: 560px; }
+  .muted { color: var(--ink-soft); }
+
+  /* round-arrow link */
+  .go { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; font-weight: 500; font-size: 15px; }
+  .go i { width: 48px; height: 48px; border-radius: 50%; background: var(--ink); display: grid; place-items: center; position: relative; flex: none; }
+  .go i::before { content: ""; position: absolute; inset: 5px; border: 1px solid rgba(255,254,242,.55); border-radius: 50%; }
+  .go i::after { content: "→"; color: var(--cream); font-style: normal; font-size: 18px; line-height: 1; }
+  .go:hover i { background: var(--copper); }
+  .go.light i { background: var(--cream); } .go.light i::before { border-color: rgba(28,28,28,.4); } .go.light i::after { color: var(--ink); }
+
+  /* ---------- hero ---------- */
+  .hero { background: var(--greige); margin-top: -70px; padding: 150px 0 80px; }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; }
+  .hero .lead { margin: 28px 0 32px; color: #3d3a33; }
+  .hero-links { display: flex; flex-wrap: wrap; gap: 18px 32px; }
+  .collage { position: relative; height: 520px; }
+  .collage .arch { position: absolute; width: 58%; }
+  .collage .a1 { right: 0; top: 0; transform: rotate(4deg); }
+  .collage .a2 { left: 0; bottom: 0; transform: rotate(-5deg); }
+  .arch { border-radius: 999px 999px 18px 18px; overflow: hidden; background: var(--cream); box-shadow: 0 30px 60px -30px rgba(28,28,28,.45); }
+  .arch img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: top; }
+
+  .origin { margin-top: 56px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .origin div { background: var(--greige); padding: 18px 22px; font-size: 14px; }
+  .origin b { display: block; font: 500 22px/1.2 var(--serif); margin-bottom: 4px; }
+
+  /* "seen" strip */
+  .seen { background: var(--greige); padding: 20px 0 72px; text-align: center; }
+  .seen p { margin: 0 0 28px; font-size: 18px; }
+  .logos { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 20px 56px; font: 600 26px/1 var(--serif); letter-spacing: -.01em; }
+  .logos span:nth-child(2n) { font: 700 20px/1 var(--sans); letter-spacing: .02em; text-transform: uppercase; }
+  .logos small { display: block; font: 500 10px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); margin-top: 6px; }
+
+  /* section backgrounds */
+  .s-sand { background: linear-gradient(180deg, var(--greige) 0%, var(--sand) 22%); padding: 120px 0 100px; }
+  .s-peach { background: var(--peach); padding: 110px 0 120px; border-radius: 0 0 10px 10px; }
+  .s-light { background: var(--sand); padding: 110px 0; }
+  .s-sand2 { background: linear-gradient(180deg, var(--sand) 0%, var(--sand-2) 100%); padding: 110px 0; }
+
+  .split { display: grid; grid-template-columns: .8fr 1.2fr; gap: 72px; align-items: center; }
+  .stack { position: relative; height: 440px; }
+  .stack img { position: absolute; border-radius: 8px; object-fit: cover; object-position: top; box-shadow: 0 24px 50px -28px rgba(28,28,28,.5); }
+  .stack .i1 { width: 72%; height: 78%; left: 0; top: 0; }
+  .stack .i2 { width: 46%; height: 52%; right: 0; bottom: 0; }
+
+  /* tables */
+  .table-wrap { overflow-x: auto; margin: 40px 0 0; border-top: 1px solid var(--ink); }
   table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-  th, td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--line); }
-  thead th { background: var(--surface-2); color: #fff; font-weight: 600; position: sticky; top: 0; }
-  tbody th { background: var(--surface); color: #fff; font-weight: 600; white-space: nowrap; }
-  tbody tr:last-child td, tbody tr:last-child th { border-bottom: 0; }
-  td { color: #d4d5d9; }
-  .matrix td { min-width: 190px; }
-  .src { font-size: 12px; color: var(--muted); white-space: nowrap; }
-  .src a { color: var(--muted); border-bottom: 1px dotted var(--muted); }
-  .src a:hover { color: var(--accent); text-decoration: none; }
-  .unconfirmed { color: var(--warn); font-style: italic; }
-  .yes { color: var(--ok); font-weight: 600; }
-  .no { color: var(--bad); font-weight: 600; }
-  .score { font-variant-numeric: tabular-nums; text-align: center; }
-  .total td, .total th { background: var(--surface-2); color: #fff; font-weight: 700; }
+  th, td { text-align: left; vertical-align: top; padding: 18px 16px 18px 0; border-bottom: 1px solid var(--line); }
+  thead th { font: 500 22px/1.15 var(--serif); padding-top: 22px; }
+  tbody th { font: 500 19px/1.2 var(--serif); width: 190px; }
+  .matrix td { min-width: 200px; color: #2b2a26; }
+  .src { display: block; margin-top: 6px; font-size: 11.5px; letter-spacing: .02em; color: var(--ink-soft); }
+  .src a { color: var(--copper); text-decoration: none; border-bottom: 1px solid rgba(176,98,58,.35); }
+  .src a:hover { border-color: var(--copper); }
+  .tbd { font-style: italic; color: var(--copper); }
+  .yes, .no { display: inline-block; font: 600 10.5px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; padding: 5px 8px; border-radius: 999px; margin-right: 4px; }
+  .yes { background: var(--ink); color: var(--cream); }
+  .no { border: 1px solid var(--ink); }
+  .score td, .score th { text-align: center; }
+  .score tbody th { text-align: left; }
+  .score td { font: 500 24px/1 var(--serif); }
+  .score .total th, .score .total td { border-top: 1px solid var(--ink); border-bottom: 0; font-weight: 600; }
+  .score .total td { font-size: 34px; }
 
-  ol.cards, ul.cards { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 12px; }
-  ol.cards { counter-reset: c; }
-  .cards li {
-    background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px;
-  }
-  ol.cards li { counter-increment: c; position: relative; padding-left: 52px; }
-  ol.cards li::before {
-    content: counter(c); position: absolute; left: 18px; top: 15px;
-    width: 22px; height: 22px; border-radius: 50%; background: var(--surface-2);
-    color: var(--accent); font-size: 12px; font-weight: 700; display: grid; place-items: center;
-  }
-  .cards li.bad { border-color: #4a2a2a; }
-  .cards li.bad::before { content: "✕"; color: var(--bad); }
-  .cards .why { color: var(--muted); font-size: 13.5px; margin-top: 6px; }
+  /* timeline (process) */
+  .process { margin-top: 64px; }
+  .process-head { display: flex; align-items: baseline; gap: 22px; }
+  .process-head .num { width: 60px; height: 60px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; font: 500 28px/1 var(--serif); flex: none; }
+  .line { position: relative; height: 1px; background: var(--ink-soft); margin: 36px 0 30px; opacity: .6; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  .step { position: relative; }
+  .step::before { content: ""; position: absolute; top: -37px; left: 0; width: 13px; height: 13px; border-radius: 50%; background: var(--cream); border: 1px solid var(--ink); }
+  .step h4 { font: 500 28px/1.1 var(--serif); margin: 0 0 12px; }
+  .step p { margin: 0 0 10px; font-size: 14px; color: #3d3a33; }
+  .step.bad h4 { text-decoration: line-through; text-decoration-thickness: 1px; }
 
-  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; margin: 16px 0 8px; }
-  figure { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
-  figure a { display: block; }
-  figure img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; background: #000; }
-  figcaption { padding: 10px 12px; font-size: 12.5px; color: var(--muted); }
-  figcaption b { color: var(--text); font-weight: 600; }
+  /* arched gallery */
+  .arches { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 26px; margin-top: 56px; }
+  .arch-card { text-decoration: none; }
+  .arch-card .arch { transition: transform .35s ease; box-shadow: none; }
+  .arch-card:hover .arch { transform: translateY(-6px); }
+  .arch-card figcaption { padding: 14px 4px 0; font-size: 13px; color: #3d3a33; }
+  .arch-card figcaption b { display: block; font: 500 22px/1.15 var(--serif); color: var(--ink); }
+  figure { margin: 0; }
 
-  .pattern-pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0; }
-  .pick { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
-  .pick .tag { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
-  .pick.best { border-color: #3b5a46; } .pick.best .tag { color: var(--ok); }
-  .pick.cond { border-color: #5a4e2f; } .pick.cond .tag { color: var(--warn); }
-  .pick.out  { border-color: #5a3434; } .pick.out .tag  { color: var(--bad); }
-  .pick h4 { margin: 6px 0 8px; font-size: 16px; }
-  .pick p { font-size: 13.5px; color: #cfd0d4; }
+  /* patterns */
+  .picks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 48px; }
+  .pick { border-radius: 999px 999px 14px 14px; padding: 72px 32px 36px; text-align: center; background: var(--cream); }
+  .pick.best { background: var(--ink); color: var(--cream); }
+  .pick.best .eyebrow { color: rgba(255,254,242,.7); }
+  .pick.out { background: transparent; border: 1px solid var(--ink); }
+  .pick h3 { font: 500 34px/1.05 var(--serif); margin: 14px 0 14px; }
+  .pick p { font-size: 14px; margin: 0; }
 
-  footer { margin-top: 72px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 20px; }
+  .note { margin-top: 36px; padding: 22px 26px; border-left: 2px solid var(--copper); background: rgba(255,254,242,.6); max-width: 820px; font-size: 14.5px; }
+  .note b { font-weight: 600; }
 
-  @media (max-width: 900px) {
-    main { padding: 32px 20px 64px; }
-    .pattern-pick { grid-template-columns: 1fr; }
+  /* marquee */
+  .marquee { background: var(--ink); color: var(--cream); overflow: hidden; white-space: nowrap; padding: 26px 0; border-top: 1px solid rgba(255,254,242,.12); }
+  .marquee div { display: inline-block; animation: run 38s linear infinite; }
+  .marquee span { font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; margin: 0 38px; }
+  @keyframes run { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .marquee div { animation: none; } }
+
+  /* footer */
+  footer { background: var(--ink); color: var(--cream); padding: 90px 0 0; border-radius: 0 0 10px 10px; }
+  .foot { display: grid; grid-template-columns: 1fr 1px 1.3fr; gap: 64px; padding-bottom: 80px; }
+  .foot .divider { background: rgba(255,254,242,.3); }
+  .foot h2 { font: 500 56px/1 var(--serif); margin: 0 0 28px; }
+  .foot dl { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 40px; margin: 0; }
+  .foot dt { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; opacity: .75; margin-bottom: 6px; }
+  .foot dd { margin: 0; font: 500 21px/1.25 var(--serif); }
+  .foot dd a { text-decoration: none; border-bottom: 1px solid rgba(255,254,242,.35); }
+  .copy { background: var(--sand); color: var(--ink); text-align: center; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; padding: 12px; }
+
+  @media (max-width: 1000px) {
+    .wrap { padding: 0 24px; }
+    .hero-grid, .split, .foot { grid-template-columns: 1fr; }
+    .foot .divider { display: none; }
+    .collage { height: 380px; }
+    .steps, .picks { grid-template-columns: 1fr; }
+    .step::before { display: none; }
+    .line { display: none; }
+    .bar { padding: 12px 18px; } .bar nav { gap: 14px; }
   }
 </style>
 </head>
 <body>
-<main>
 
-<h1>Noviolan — дослідження</h1>
-<p class="lead">Зведення кроків 03–06: конкуренти, бенчмарк найслабшого виміру, вибір UX-патерну і гіпотези для лендінгу крему Noviolan (ринок Німеччини). Матеріал зібрано 2026-11-30. Текстове джерело — <a href="https://github.com/natocheiev/Noviolan-web/blob/main/research/research.md">research.md</a>.</p>
+<header class="bar">
+  <a class="brand" href="#top">NOVIOLAN · RESEARCH</a>
+  <nav>
+    <a href="#competitors">Конкуренти</a>
+    <a href="#benchmark">Бенчмарк</a>
+    <a href="#patterns">Патерни</a>
+    <a href="#conclusions">Висновки</a>
+    <a class="pill" href="https://github.com/natocheiev/Noviolan-web/blob/main/research/research.md">research.md</a>
+  </nav>
+</header>
 
-<ul class="toc">
-  <li><a href="#competitors">1. Конкуренти</a></li>
-  <li><a href="#benchmark">2. Бенчмарк</a></li>
-  <li><a href="#patterns">3. Патерни</a></li>
-  <li><a href="#conclusions">4. Висновки</a></li>
-</ul>
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Дослідження · кроки 03–06 · 2026-11-30</p>
+        <h1 class="display" style="margin-top:22px">Що <span class="mark">ринок не показує</span> людині, яка хоче <span class="mark">омолодження</span>.</h1>
+        <p class="lead">Конкуренти, бенчмарк найслабшого виміру, вибір UX-патерну і гіпотези для лендінгу крему Noviolan на ринку Німеччини.</p>
+        <div class="hero-links">
+          <a class="go" href="#competitors"><i></i>Конкуренти</a>
+          <a class="go" href="#benchmark"><i></i>Бенчмарк</a>
+          <a class="go" href="#conclusions"><i></i>Гіпотези</a>
+        </div>
+      </div>
+      <div class="collage" aria-hidden="true">
+        <div class="arch a1"><img src="screens/bench-skinceuticals-de-age-interrupter-advanced--fold-clean.png" alt=""></div>
+        <div class="arch a2"><img src="screens/junglueck-product-longevity-creme--fold-clean.png" alt=""></div>
+      </div>
+    </div>
 
-<div class="callout">
-  <strong>Походження даних.</strong>
-  🌐 <strong>Публічні сторінки</strong> — усе на цій сторінці: скріни Playwright із <code>research/screens/</code>, web fetch і текст сторінок.
-  👤 <strong>Власний акаунт</strong> — нічого: теки <code>research/screens/own/</code> немає, скрінів акаунта не надавали.
-  Позначка <span class="unconfirmed">дані не підтверджені</span> означає, що джерела немає.
-</div>
-
-<!-- ============ 1. КОНКУРЕНТИ ============ -->
-<h2 id="competitors"><span class="num">01</span>Конкуренти</h2>
-<p class="lead">Пʼять компаній, усі три групи:</p>
-<ul>
-  <li>Bryhel — ★ головний референс, обраний замовником. Насправді це B2B-виробник косметики під чужі марки.</li>
-  <li>Junglück і Eucerin Hyaluron-Filler — ХАРД.</li>
-  <li>ELASTEN — СОФТ.</li>
-  <li>The Ordinary — АСПІРАЦІЙНІ.</li>
-</ul>
-<p class="src">Джерела: <a href="https://github.com/natocheiev/Noviolan-web/blob/main/research/notes/03-competitors.md">03-competitors</a> · <a href="https://github.com/natocheiev/Noviolan-web/blob/main/research/notes/04-matrix.md">04-matrix</a></p>
-
-<h3>Матриця порівняння</h3>
-<div class="table-wrap">
-<table class="matrix">
-  <thead>
-    <tr><th>Вісь</th><th>Bryhel ★</th><th>Junglück</th><th>Eucerin Hyaluron-Filler</th><th>ELASTEN</th><th>The Ordinary</th></tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>1. Перший екран</th>
-      <td>«A leading cosmetic manufacturer for the world's greatest beauty brands.», «Start now». <span class="unconfirmed">Скріна немає: сервер повертає 502 на Playwright.</span> <span class="src"><a href="https://bryhel.com/">bryhel.com</a></span></td>
-      <td>Розпродаж із таймером, «Jetzt sparen». Сторінка крему: 4,40/5 (15), 39,90 €, «IN DEN WARENKORB» <span class="src"><a href="screens/junglueck-home--fold-clean.png">скрін</a> · <a href="screens/junglueck-product-longevity-creme--fold.png">скрін</a></span></td>
-      <td>«Mildert ausgeprägte Falten sichtbar…», кнопки немає <span class="src"><a href="screens/eucerin-hyaluron-filler-series--fold-clean.png">скрін</a></span></td>
-      <td>«Das Original. Dein Moment. Jeden Tag.», «In klinischen Studien untersucht.» <span class="src"><a href="screens/elasten-home--fold.png">скрін</a></span></td>
-      <td>Сезонна акція «Wählen Sie Ihr kostenloses Festtagsgeschenk.» <span class="src"><a href="screens/theordinary-home--fold.png">скрін</a></span></td>
-    </tr>
-    <tr>
-      <th>2. Ключова задача:<br>зрозуміти якості крему й купити</th>
-      <td>Не застосовна: B2B-заявка через /contact/ <span class="src"><a href="https://bryhel.com/services/">bryhel.com/services</a></span></td>
-      <td>Власний магазин: розмір → разова покупка або підписка (35,91 €) → кошик <span class="src"><a href="screens/junglueck-product-longevity-creme--full.jpg">повний скрін</a></span></td>
-      <td>«Online bestellen» / «Apotheke finden». Ціни на сайті немає <span class="src"><a href="screens/eucerin-hyaluron-filler-tagespflege--full.jpg">повний скрін</a></span></td>
-      <td>Тиждень 29,50 € · місяць 99,00 € · 3 міс. 297,00 € · підписка −20 % <span class="src"><a href="screens/elasten-product--full.jpg">повний скрін</a></span></td>
-      <td>Категорія «Anzeichen der Hautalterung» (28) → 21,00 €, 4,4 (1259) → кошик <span class="src"><a href="screens/theordinary-multi-peptide-ha--fold-clean.png">скрін</a> · <a href="screens/theordinary-signs-of-aging--full.jpg">категорія</a></span></td>
-    </tr>
-    <tr>
-      <th>3. Омолодження:<br>чи видно одразу</th>
-      <td><span class="no">Ні</span> <span class="src"><a href="https://bryhel.com/">bryhel.com</a></span></td>
-      <td><span class="no">Ні</span> на головній. <span class="yes">Так</span> на сторінці крему: «mindert Falten…». Дослідження: 20 учасників, 4 тижні, самооцінка <span class="src"><a href="screens/junglueck-product-longevity-creme--full.jpg">повний скрін</a></span></td>
-      <td><span class="yes">Так</span>, у заголовку. Дослідження: 100 учасників, 4 тижні <span class="src"><a href="screens/eucerin-hyaluron-filler-series--fold-clean.png">скрін</a> · <a href="https://www.eucerin.de/produkte/hyaluron-filler-3x-effect/tagespflege-normale-haut-bis-mischhaut-lsf-15">сторінка</a></span></td>
-      <td><span class="no">Ні</span> на першому екрані. <span class="yes">Так</span> на сторінці продукту, з посиланнями на публікації <span class="src"><a href="screens/elasten-product--full.jpg">повний скрін</a> · <a href="https://www.elasten.de/pages/wissenschaftsstudien">дослідження</a></span></td>
-      <td><span class="no">Ні</span> на головній. <span class="yes">Так</span> у категорії й на продукті <span class="src"><a href="screens/theordinary-multi-peptide-ha--fold-clean.png">скрін</a></span></td>
-    </tr>
-    <tr>
-      <th>4. Як задача завершується</th>
-      <td>Заявка. Поля форми: <span class="unconfirmed">дані не підтверджені</span></td>
-      <td>Оформлення на Shopify, Klarna і PayPal. Безкоштовна доставка від 60 €, повернення 30 днів <span class="src"><a href="https://www.junglueck.de/">junglueck.de</a></span></td>
-      <td>Сторонній віджет за згодою на cookies. <b>Доступ обмежений</b>, згоду не надавали <span class="src"><a href="screens/eucerin-hyaluron-filler-tagespflege--online-bestellen.png">скрін</a></span></td>
-      <td>Оформлення на Shopify, безкоштовна доставка в DE. Умови повернення: <span class="unconfirmed">дані не підтверджені</span> <span class="src"><a href="https://www.elasten.de/">elasten.de</a></span></td>
-      <td>«365 Tage Rücksendungen». Гостьове оформлення: <span class="unconfirmed">дані не підтверджені</span> <span class="src"><a href="screens/theordinary-multi-peptide-ha--full.jpg">повний скрін</a></span></td>
-    </tr>
-    <tr>
-      <th>5. Мова інтерфейсу</th>
-      <td>EN і FR, німецької немає <span class="src"><a href="https://bryhel.com/">bryhel.com</a></span></td>
-      <td>DE, «du» <span class="src"><a href="screens/junglueck-home--fold-clean.png">скрін</a></span></td>
-      <td>DE, «Du» <span class="src"><a href="screens/eucerin-hyaluron-filler-series--fold-clean.png">скрін</a></span></td>
-      <td>DE / EN / VI, «du» <span class="src"><a href="screens/elasten-home--fold.png">скрін</a></span></td>
-      <td>DE на «Sie», змішана з EN («Ask Our AI») <span class="src"><a href="screens/theordinary-multi-peptide-ha--fold-clean.png">скрін</a></span></td>
-    </tr>
-  </tbody>
-</table>
-</div>
-
-<h3>Перші екрани конкурентів</h3>
-<div class="gallery">
-  <figure><a href="screens/junglueck-home--full.jpg"><img loading="lazy" src="screens/junglueck-home--fold-clean.png" alt="Junglück, головна, перший екран"></a><figcaption><b>Junglück</b> · головна: розпродаж і таймер</figcaption></figure>
-  <figure><a href="screens/junglueck-product-longevity-creme--full.jpg"><img loading="lazy" src="screens/junglueck-product-longevity-creme--fold-clean.png" alt="Junglück, сторінка крему"></a><figcaption><b>Junglück</b> · сторінка крему: ціна, кнопка покупки, гарантія</figcaption></figure>
-  <figure><a href="screens/eucerin-hyaluron-filler-series--full.jpg"><img loading="lazy" src="screens/eucerin-hyaluron-filler-series--fold-clean.png" alt="Eucerin Hyaluron-Filler"></a><figcaption><b>Eucerin</b> · обіцянка в заголовку</figcaption></figure>
-  <figure><a href="screens/eucerin-hyaluron-filler-tagespflege--online-bestellen.png"><img loading="lazy" src="screens/eucerin-hyaluron-filler-tagespflege--online-bestellen.png" alt="Eucerin, вікно згоди Online bestellen"></a><figcaption><b>Eucerin</b> · «Online bestellen» відкриває вікно згоди на сторонній сервіс</figcaption></figure>
-  <figure><a href="screens/elasten-home--full.jpg"><img loading="lazy" src="screens/elasten-home--fold.png" alt="ELASTEN, головна"></a><figcaption><b>ELASTEN</b> · «ритуал» і «клінічні дослідження»</figcaption></figure>
-  <figure><a href="screens/elasten-product--full.jpg"><img loading="lazy" src="screens/elasten-product--fold.png" alt="ELASTEN, продукт"></a><figcaption><b>ELASTEN</b> · пакети і підписка</figcaption></figure>
-  <figure><a href="screens/theordinary-home--full.jpg"><img loading="lazy" src="screens/theordinary-home--fold.png" alt="The Ordinary, головна"></a><figcaption><b>The Ordinary</b> · головна: подарунок</figcaption></figure>
-  <figure><a href="screens/theordinary-multi-peptide-ha--full.jpg"><img loading="lazy" src="screens/theordinary-multi-peptide-ha--fold-clean.png" alt="The Ordinary, Multi-Peptide + HA Serum"></a><figcaption><b>The Ordinary</b> · продукт: 21 €, 1259 відгуків, EN-вставки</figcaption></figure>
-</div>
-<p class="src">Натисніть на скрін, щоб відкрити всю сторінку. Bryhel без скріна: сервер повертає 502 на Playwright.</p>
-
-<h3>Три спільні патерни ринку</h3>
-<ol class="cards">
-  <li><b>Омолодження обіцяють обережно і «через дослідження»:</b> «mildert … sichtbar», плюс самооцінка учасників (Junglück — 20 осіб, Eucerin — 100 осіб).
-    <div class="src"><a href="screens/junglueck-product-longevity-creme--full.jpg">Junglück</a> · <a href="https://www.eucerin.de/produkte/hyaluron-filler-3x-effect/tagespflege-normale-haut-bis-mischhaut-lsf-15">Eucerin</a> · <a href="screens/elasten-product--full.jpg">ELASTEN</a></div></li>
-  <li><b>Перший екран головної продає привід купити зараз, а не результат:</b> розпродаж, подарунок, «ритуал». Виняток — Eucerin.
-    <div class="src"><a href="screens/junglueck-home--fold-clean.png">Junglück</a> · <a href="screens/theordinary-home--fold.png">The Ordinary</a> · <a href="screens/elasten-home--fold.png">ELASTEN</a> · <a href="screens/eucerin-hyaluron-filler-series--fold-clean.png">Eucerin</a></div></li>
-  <li><b>Ризик покупки знімають однаковим набором:</b> безкоштовна доставка, повернення 30–365 днів, підписка −10…−20 %, Klarna і PayPal.
-    <div class="src"><a href="https://www.junglueck.de/">Junglück</a> · <a href="screens/elasten-product--full.jpg">ELASTEN</a> · <a href="screens/theordinary-multi-peptide-ha--full.jpg">The Ordinary</a></div></li>
-</ol>
-
-<h3>Три відмінності</h3>
-<ol class="cards">
-  <li><b>Де завершується покупка:</b> власний кошик (Junglück, ELASTEN, The Ordinary), сторонній віджет за згодою на cookies (Eucerin) або B2B-заявка (Bryhel).
-    <div class="src"><a href="screens/junglueck-product-longevity-creme--fold.png">Junglück</a> · <a href="screens/eucerin-hyaluron-filler-tagespflege--online-bestellen.png">Eucerin</a> · <a href="https://bryhel.com/">Bryhel</a></div></li>
-  <li><b>Чим підкріплюють довіру:</b> клінічна риторика (Eucerin), публікації й лабораторний контроль (ELASTEN), 1259 відгуків (The Ordinary), мале дослідження і Dermatest (Junglück).
-    <div class="src"><a href="https://www.elasten.de/pages/wissenschaftsstudien">ELASTEN</a> · <a href="screens/theordinary-multi-peptide-ha--fold-clean.png">The Ordinary</a> · <a href="screens/junglueck-product-longevity-creme--full.jpg">Junglück</a></div></li>
-  <li><b>Ціна і формат:</b> 21 € за сироватку, 39,90 € за крем, 99 € за місячний курс. Ціни Eucerin: <span class="unconfirmed">дані не підтверджені</span>.
-    <div class="src"><a href="screens/theordinary-multi-peptide-ha--fold-clean.png">The Ordinary</a> · <a href="screens/junglueck-product-longevity-creme--fold.png">Junglück</a> · <a href="screens/elasten-product--full.jpg">ELASTEN</a></div></li>
-</ol>
-
-<!-- ============ 2. БЕНЧМАРК ============ -->
-<h2 id="benchmark"><span class="num">02</span>Бенчмарк</h2>
-<div class="callout">
-  <strong>Вимір: «Омолодження: чи видно одразу»</strong> (вісь 3 матриці). Людина не бачить, <em>який</em> результат отримає, <em>коли</em> його помітить і <em>чим це доведено</em>.
-  <div class="src"><a href="https://github.com/natocheiev/Noviolan-web/blob/main/research/notes/05-benchmark.md">05-benchmark</a></div>
-</div>
-
-<h3>Оцінка за 8 критеріями (1–5)</h3>
-<div class="table-wrap">
-<table>
-  <thead><tr><th>Критерій</th><th class="score">SkinCeuticals P-TIOX</th><th class="score">Invisalign</th><th class="score">CurrentBody LED</th><th class="score">Noom</th><th class="score">Olay Skin Advisor</th></tr></thead>
-  <tbody>
-    <tr><th>K1 Обіцянка на першому екрані</th><td class="score">3</td><td class="score">4</td><td class="score">4</td><td class="score">3</td><td class="score">3</td></tr>
-    <tr><th>K2 Конкретність результату</th><td class="score">5</td><td class="score">3</td><td class="score">4</td><td class="score">4</td><td class="score">2</td></tr>
-    <tr><th>K3 Часова шкала</th><td class="score">5</td><td class="score">4</td><td class="score">4</td><td class="score">4 ◐</td><td class="score">2</td></tr>
-    <tr><th>K4 Сила доказу</th><td class="score">4</td><td class="score">3</td><td class="score">2</td><td class="score">3</td><td class="score">2</td></tr>
-    <tr><th>K5 Умови поруч із цифрою</th><td class="score">5</td><td class="score">4</td><td class="score">1</td><td class="score">3</td><td class="score">2</td></tr>
-    <tr><th>K6 Візуалізація результату</th><td class="score">3</td><td class="score">5</td><td class="score">2</td><td class="score">1</td><td class="score">2</td></tr>
-    <tr><th>K7 Персоналізація очікування</th><td class="score">2</td><td class="score">5</td><td class="score">2</td><td class="score">4 ◐</td><td class="score">4</td></tr>
-    <tr><th>K8 Чесні межі</th><td class="score">4</td><td class="score">4</td><td class="score">1</td><td class="score">5</td><td class="score">2</td></tr>
-    <tr class="total"><th>Сума (з 40)</th><td class="score">31</td><td class="score">32</td><td class="score">20</td><td class="score">27</td><td class="score">19</td></tr>
-  </tbody>
-</table>
-</div>
-<p class="src">◐ — квіз не проходили, оцінено за видимою частиною. Hims із бенчмарку випав: сайт повертає 403, тому <span class="unconfirmed">дані не підтверджені</span>.</p>
-
-<div class="gallery">
-  <figure><a href="screens/bench-skinceuticals-de-p-tiox-cream--full.jpg"><img loading="lazy" src="screens/bench-skinceuticals-de-p-tiox-cream--fold.png" alt="SkinCeuticals P-TIOX"></a><figcaption><b>SkinCeuticals P-TIOX</b> · шкала по тижнях: −21 % по всій групі (77 учасників, 12 тижнів). Повна сторінка — за кліком</figcaption></figure>
-  <figure><a href="screens/bench-invisalign-de-smileview--full.jpg"><img loading="lazy" src="screens/bench-invisalign-de-smileview--fold-clean.png" alt="Invisalign SmileView"></a><figcaption><b>Invisalign SmileView</b> · «Schon jetzt dein mögliches neues Lächeln sehen.»</figcaption></figure>
-  <figure><a href="screens/bench-noom-home--full.jpg"><img loading="lazy" src="screens/bench-noom-home--fold.png" alt="Noom"></a><figcaption><b>Noom</b> · «Die Ergebnisse variieren…», «0,5–1 kg pro Woche»</figcaption></figure>
-  <figure><a href="screens/bench-currentbody-de-led-mask--full.jpg"><img loading="lazy" src="screens/bench-currentbody-de-led-mask--fold.png" alt="CurrentBody LED"></a><figcaption><b>CurrentBody</b> · «−37 % Falten in 8 Wochen» без умов (антиприклад)</figcaption></figure>
-  <figure><a href="screens/bench-olay-skin-advisor--full.jpg"><img loading="lazy" src="screens/bench-olay-skin-advisor--fold.png" alt="Olay Skin Advisor"></a><figcaption><b>Olay Skin Advisor</b> · обіцянка рутини, а не результату</figcaption></figure>
-</div>
-
-<h3>Топ-3 механізми для MVP</h3>
-<ol class="cards">
-  <li><b>Шкала результату по часу з цифрами для всієї групи</b> (SkinCeuticals): «Ab der ersten Anwendung» → «In 4 Wochen» → «In 12 Wochen». «До −33 %» стосується лише найкращих 29 % учасників, а по всій групі −21 %.
-    <div class="why">Закриває саме те, чого ринок не показує (результат, строк, доказ), і дає цифру з умовами, яка законна в межах HWG і UWG.</div>
-    <div class="src"><a href="screens/bench-skinceuticals-de-p-tiox-cream--full.jpg">повний скрін</a> · <a href="https://www.skinceuticals.de/p-tiox-anti-wrinkle-cream/S134.html">сторінка</a></div></li>
-  <li><b>Чесні межі поруч з обіцянкою</b> (Noom, Invisalign): «Die Ergebnisse variieren…», «Behandlungszeiten können … variieren», розкрито склеєні фото «до/після».
-    <div class="why">Скептичний німецький покупець довіряє обмеженій обіцянці більше, ніж гучній.</div>
-    <div class="src"><a href="screens/bench-noom-home--fold.png">Noom</a> · <a href="screens/bench-invisalign-de-home--full.jpg">Invisalign</a></div></li>
-  <li><b>Підписані реальні «до/після» плюс легкий підбір без email</b> (Invisalign, Olay). Проходження квізів: <span class="unconfirmed">дані не підтверджені</span>.
-    <div class="why">Візуальний доказ і «прогноз для мене» тримаються на тих самих реальних даних, без вигаданих обіцянок.</div>
-    <div class="src"><a href="screens/bench-invisalign-de-smileview--fold-clean.png">Invisalign</a> · <a href="screens/bench-olay-skin-advisor--fold.png">Olay</a></div></li>
-</ol>
-<h3>Механізм, що не спрацює</h3>
-<ul class="cards">
-  <li class="bad" style="padding-left:18px"><b>Симуляція «подивись на себе молодшою»</b> (SmileView, AI-селфі). У Invisalign вона спирається на лікувальний план. У крему ефект — близько −21 % за 12 тижнів, тож «омолоджене» селфі неминуче перебільшить ефект. Це ризик оманливої реклами за UWG і порушення Регламенту ЄС 655/2013, а фото обличчя — біометричні дані за DSGVO, ст. 9.
-    <div class="src"><a href="screens/bench-invisalign-de-smileview--fold-clean.png">SmileView</a> · <a href="screens/bench-skinceuticals-de-p-tiox-cream--full.jpg">SkinCeuticals</a></div></li>
-</ul>
-
-<!-- ============ 3. ПАТЕРНИ ============ -->
-<h2 id="patterns"><span class="num">03</span>Патерни</h2>
-<div class="callout">
-  <strong>Ключова задача:</strong> переконати звичайного покупця в Німеччині, що крем Noviolan дасть видиме омолодження, і довести його до покупки на одній сторінці.
-  <div class="src"><a href="https://github.com/natocheiev/Noviolan-web/blob/main/CLAUDE.md">CLAUDE.md</a>, розділи 2–3 · <a href="https://github.com/natocheiev/Noviolan-web/blob/main/research/notes/06-patterns.md">06-patterns</a></div>
-</div>
-
-<div class="pattern-pick">
-  <div class="pick best">
-    <div class="tag">Обрано</div>
-    <h4>№2 «Спочатку результат»</h4>
-    <p>Сторінка будується навколо виміряного результату з умовами, а пропозиція йде після доказу.</p>
+    <div class="origin">
+      <div><b>🌐 Публічні сторінки</b>Усе на цій сторінці: скріни Playwright із <code>research/screens/</code>, web fetch і текст сторінок.</div>
+      <div><b>👤 Власний акаунт</b>Нічого: теки <code>research/screens/own/</code> немає, скрінів акаунта не надавали. Позначка <span class="tbd">дані не підтверджені</span> означає, що джерела немає.</div>
+    </div>
   </div>
-  <div class="pick cond">
-    <div class="tag">Другий, за умови</div>
-    <h4>№3 Квіз-воронка</h4>
-    <p>Якщо буде кілька варіантів крему або мобільний трафік із Meta чи TikTok. Тоді квіз стоїть усередині №2, а не замість нього.</p>
-  </div>
-  <div class="pick out">
-    <div class="tag">Не підходить</div>
-    <h4>№4 Соціальний доказ</h4>
-    <p>Продукт новий, відгуків немає, а вигадувати їх заборонено брифом і законом (UWG).</p>
-  </div>
-</div>
+</section>
 
-<h3>Чому саме «спочатку результат»</h3>
-<ol class="cards">
-  <li><b>Закриває найслабший вимір ринку:</b> вісь 3 матриці й бенчмарк вище.
-    <div class="src"><a href="#competitors">§1</a> · <a href="#benchmark">§2</a></div></li>
-  <li><b>Відповідає скептичній аудиторії і юридичним рамкам</b> брифу: цифри лише з доказами, без медичних обіцянок.
-    <div class="src"><a href="https://github.com/natocheiev/Noviolan-web/blob/main/CLAUDE.md">CLAUDE.md</a>, розділи 3 і 7 · <a href="https://github.com/natocheiev/Noviolan-web/blob/main/research/notes/03-competitors.md">03, Öko-Test</a></div></li>
-  <li><b>Найпростіший для MVP на десктопі:</b> лягає на чернетку структури з брифу і не залежить від відгуків, квізу чи пробників.
-    <div class="src"><a href="https://github.com/natocheiev/Noviolan-web/blob/main/CLAUDE.md">CLAUDE.md</a>, розділ 5</div></li>
-</ol>
-<div class="callout warn"><strong>Умова:</strong> потрібні реальні дані досліджень Noviolan. Зараз вони <span class="unconfirmed">не підтверджені</span>, у брифі на їхньому місці стоїть <code>[TBD]</code>.</div>
+<section class="seen">
+  <p>Розглянуто</p>
+  <div class="logos">
+    <span>Bryhel<small>головний референс</small></span>
+    <span>Junglück<small>хард</small></span>
+    <span>Eucerin<small>хард</small></span>
+    <span>Elasten<small>софт</small></span>
+    <span>The Ordinary<small>аспіраційний</small></span>
+  </div>
+</section>
 
-<!-- ============ 4. ВИСНОВКИ ============ -->
-<h2 id="conclusions"><span class="num">04</span>Висновки: прогалини → гіпотези</h2>
-<p class="lead">Формат: <em>якщо зробимо X, то побачимо Y, бо Z</em>. Метрики залежать від цільової дії, яку ще не визначено (бриф, розділ 2).</p>
-<div class="table-wrap">
-<table>
-  <thead><tr><th>#</th><th>Прогалина</th><th>Гіпотеза</th><th>Звідки випливає</th></tr></thead>
-  <tbody>
-    <tr><th>H1</th><td>Обіцянку сховано: перший екран продає знижку або ритуал</td><td><b>Якщо</b> на першому екрані показати конкретний результат зі строком і умовами, <b>то</b> більше людей дійде до блоку ціни, <b>бо</b> одразу видно, навіщо гортати далі</td><td><a href="#competitors">§1</a>, патерн 2 · <a href="#benchmark">§2</a>, механізм 1</td></tr>
-    <tr><th>H2</th><td>Докази — самооцінка без умов</td><td><b>Якщо</b> під цифрою дати умови і результат усієї групи, <b>то</b> на блоці результатів буде менше відмов і запитань, <b>бо</b> скептик перевіряє умови</td><td><a href="#competitors">§1</a>, відмінність 2 · <a href="#benchmark">§2</a>, механізм 1</td></tr>
-    <tr><th>H3</th><td>Межі обіцянки майже ніхто не називає (CurrentBody 1/5, Olay 2/5)</td><td><b>Якщо</b> додати рядок «результати різняться, крем не замінює ін'єкції», <b>то</b> конверсія не впаде, а зросте, <b>бо</b> обмежена обіцянка звучить правдивіше</td><td><a href="#benchmark">§2</a>, механізм 2</td></tr>
-    <tr><th>H4</th><td>Персонального прогнозу в косметиці майже немає (K7 = 2)</td><td><b>Якщо</b> додати квіз на 3 питання, <b>то</b> конверсія зросте <b>лише</b> за кількох варіантів крему або мобільного трафіку, а інакше впаде</td><td><a href="#benchmark">§2</a>, механізм 3 · <a href="#patterns">§3</a></td></tr>
-    <tr><th>H5</th><td>Покупка обривається на сайті бренду (Eucerin)</td><td><b>Якщо</b> завершувати покупку у власному кошику, з гарантією поруч із кнопкою, <b>то</b> завершених покупок буде більше, <b>бо</b> немає розриву і зайвої згоди</td><td><a href="#competitors">§1</a>, відмінність 1, патерн 3 · <a href="#patterns">§3</a></td></tr>
-    <tr><th>H6</th><td>Мова і тон неоднорідні (The Ordinary DE+EN, Bryhel без DE)</td><td><b>Якщо</b> зробити сторінку повністю німецькою з одним звертанням, <b>то</b> довіра буде вищою. Вибір між «du» і «Sie»: <span class="unconfirmed">дані не підтверджені</span></td><td><a href="#competitors">§1</a>, вісь 5</td></tr>
-  </tbody>
-</table>
-</div>
-<div class="callout warn"><strong>Спершу закрити питання до PM:</strong> цільова дія · реальні дані досліджень Noviolan · роль Bryhel. <span class="src"><a href="https://github.com/natocheiev/Noviolan-web/blob/main/research/notes/04-matrix.md">04-matrix</a></span></div>
+<!-- ============ 01 КОНКУРЕНТИ ============ -->
+<section class="s-sand" id="competitors">
+  <div class="wrap">
+    <div class="split">
+      <div class="stack" aria-hidden="true">
+        <img class="i1" src="screens/eucerin-hyaluron-filler-series--fold-clean.png" alt="">
+        <img class="i2" src="screens/elasten-home--fold.png" alt="">
+      </div>
+      <div>
+        <p class="eyebrow">01 · Конкуренти</p>
+        <h2 class="h2">Пʼять компаній, три групи і один головний референс.</h2>
+        <p class="lead">Bryhel обрав замовник, але насправді це B2B-виробник косметики під чужі марки. Junglück і Eucerin — ХАРД, ELASTEN — СОФТ, The Ordinary — АСПІРАЦІЙНИЙ.</p>
+        <p class="src">Джерела: <a href="https://github.com/natocheiev/Noviolan-web/blob/main/research/notes/03-competitors.md">03-competitors</a> · <a href="https://github.com/natocheiev/Noviolan-web/blob/main/research/notes/04-matrix.md">04-matrix</a></p>
+      </div>
+    </div>
+
+    <h3 class="h3" style="margin-top:96px">Матриця порівняння</h3>
+    <div class="table-wrap">
+      <table class="matrix">
+        <thead><tr><th>Вісь</th><th>Bryhel ★</th><th>Junglück</th><th>Eucerin</th><th>ELASTEN</th><th>The Ordinary</th></tr></thead>
+        <tbody>
+          <tr>
+            <th>1. Перший екран</th>
+            <td>«A leading cosmetic manufacturer for the world's greatest beauty brands.», «Start now». <span class="tbd">Скріна немає: сервер повертає 502 на Playwright.</span><span class="src"><a href="https://bryhel.com/">bryhel.com</a></span></td>
+            <td>Розпродаж із таймером, «Jetzt sparen». Сторінка крему: 4,40/5 (15), 39,90 €, «IN DEN WARENKORB»<span class="src"><a href="screens/junglueck-home--fold-clean.png">скрін</a> · <a href="screens/junglueck-product-longevity-creme--fold.png">скрін</a></span></td>
+            <td>«Mildert ausgeprägte Falten sichtbar…», кнопки немає<span class="src"><a href="screens/eucerin-hyaluron-filler-series--fold-clean.png">скрін</a></span></td>
+            <td>«Das Original. Dein Moment. Jeden Tag.», «In klinischen Studien untersucht.»<span class="src"><a href="screens/elasten-home--fold.png">скрін</a></span></td>
+            <td>Сезонна акція «Wählen Sie Ihr kostenloses Festtagsgeschenk.»<span class="src"><a href="screens/theordinary-home--fold.png">скрін</a></span></td>
+          </tr>
+          <tr>
+            <th>2. Ключова задача: зрозуміти якості крему й купити</th>
+            <td>Не застосовна: B2B-заявка через /contact/<span class="src"><a href="https://bryhel.com/services/">bryhel.com/services</a></span></td>
+            <td>Власний магазин: розмір → разова покупка або підписка (35,91 €) → кошик<span class="src"><a href="screens/junglueck-product-longevity-creme--full.jpg">повний скрін</a></span></td>
+            <td>«Online bestellen» / «Apotheke finden». Ціни на сайті немає<span class="src"><a href="screens/eucerin-hyaluron-filler-tagespflege--full.jpg">повний скрін</a></span></td>
+            <td>Тиждень 29,50 € · місяць 99,00 € · 3 міс. 297,00 € · підписка −20 %<span class="src"><a href="screens/elasten-product--full.jpg">повний скрін</a></span></td>
+            <td>Категорія «Anzeichen der Hautalterung» (28) → 21,00 €, 4,4 (1259) → кошик<span class="src"><a href="screens/theordinary-multi-peptide-ha--fold-clean.png">скрін</a> · <a href="screens/theordinary-signs-of-aging--full.jpg">категорія</a></span></td>
+          </tr>
+          <tr>
+            <th>3. Омолодження: чи видно одразу</th>
+            <td><span class="no">ні</span><span class="src"><a href="https://bryhel.com/">bryhel.com</a></span></td>
+            <td><span class="no">ні</span> на головній · <span class="yes">так</span> на сторінці крему: «mindert Falten…». Дослідження: 20 учасників, 4 тижні, самооцінка<span class="src"><a href="screens/junglueck-product-longevity-creme--full.jpg">повний скрін</a></span></td>
+            <td><span class="yes">так</span> у заголовку. Дослідження: 100 учасників, 4 тижні<span class="src"><a href="screens/eucerin-hyaluron-filler-series--fold-clean.png">скрін</a> · <a href="https://www.eucerin.de/produkte/hyaluron-filler-3x-effect/tagespflege-normale-haut-bis-mischhaut-lsf-15">сторінка</a></span></td>
+            <td><span class="no">ні</span> на першому екрані · <span class="yes">так</span> на сторінці продукту, з посиланнями на публікації<span class="src"><a href="screens/elasten-product--full.jpg">повний скрін</a> · <a href="https://www.elasten.de/pages/wissenschaftsstudien">дослідження</a></span></td>
+            <td><span class="no">ні</span> на головній · <span class="yes">так</span> у категорії й на продукті<span class="src"><a href="screens/theordinary-multi-peptide-ha--fold-clean.png">скрін</a></span></td>
+          </tr>
+          <tr>
+            <th>4. Як задача завершується</th>
+            <td>Заявка. Поля форми: <span class="tbd">дані не підтверджені</span></td>
+            <td>Оформлення на Shopify, Klarna і PayPal. Безкоштовна доставка від 60 €, повернення 30 днів<span class="src"><a href="https://www.junglueck.de/">junglueck.de</a></span></td>
+            <td>Сторонній віджет за згодою на cookies. <b>Доступ обмежений</b>, згоду не надавали<span class="src"><a href="screens/eucerin-hyaluron-filler-tagespflege--online-bestellen.png">скрін</a></span></td>
+            <td>Оформлення на Shopify, безкоштовна доставка в DE. Умови повернення: <span class="tbd">дані не підтверджені</span><span class="src"><a href="https://www.elasten.de/">elasten.de</a></span></td>
+            <td>«365 Tage Rücksendungen». Гостьове оформлення: <span class="tbd">дані не підтверджені</span><span class="src"><a href="screens/theordinary-multi-peptide-ha--full.jpg">повний скрін</a></span></td>
+          </tr>
+          <tr>
+            <th>5. Мова інтерфейсу</th>
+            <td>EN і FR, німецької немає<span class="src"><a href="https://bryhel.com/">bryhel.com</a></span></td>
+            <td>DE, «du»<span class="src"><a href="screens/junglueck-home--fold-clean.png">скрін</a></span></td>
+            <td>DE, «Du»<span class="src"><a href="screens/eucerin-hyaluron-filler-series--fold-clean.png">скрін</a></span></td>
+            <td>DE / EN / VI, «du»<span class="src"><a href="screens/elasten-home--fold.png">скрін</a></span></td>
+            <td>DE на «Sie», змішана з EN («Ask Our AI»)<span class="src"><a href="screens/theordinary-multi-peptide-ha--fold-clean.png">скрін</a></span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="process">
+      <div class="process-head"><span class="num">3</span><h3 class="h2" style="margin:0">Спільні патерни ринку</h3></div>
+      <div class="line"></div>
+      <div class="steps">
+        <div class="step"><h4>Обережна обіцянка</h4><p>Омолодження обіцяють «через дослідження»: «mildert … sichtbar», плюс самооцінка учасників (Junglück — 20 осіб, Eucerin — 100 осіб).</p><span class="src"><a href="screens/junglueck-product-longevity-creme--full.jpg">Junglück</a> · <a href="https://www.eucerin.de/produkte/hyaluron-filler-3x-effect/tagespflege-normale-haut-bis-mischhaut-lsf-15">Eucerin</a> · <a href="screens/elasten-product--full.jpg">ELASTEN</a></span></div>
+        <div class="step"><h4>Привід, а не результат</h4><p>Перший екран головної продає привід купити зараз: розпродаж, подарунок, «ритуал». Виняток — Eucerin.</p><span class="src"><a href="screens/junglueck-home--fold-clean.png">Junglück</a> · <a href="screens/theordinary-home--fold.png">The Ordinary</a> · <a href="screens/elasten-home--fold.png">ELASTEN</a> · <a href="screens/eucerin-hyaluron-filler-series--fold-clean.png">Eucerin</a></span></div>
+        <div class="step"><h4>Однаковий захист від ризику</h4><p>Безкоштовна доставка, повернення 30–365 днів, підписка −10…−20 %, Klarna і PayPal.</p><span class="src"><a href="https://www.junglueck.de/">Junglück</a> · <a href="screens/elasten-product--full.jpg">ELASTEN</a> · <a href="screens/theordinary-multi-peptide-ha--full.jpg">The Ordinary</a></span></div>
+      </div>
+    </div>
+
+    <div class="process">
+      <div class="process-head"><span class="num">3</span><h3 class="h2" style="margin:0">Відмінності</h3></div>
+      <div class="line"></div>
+      <div class="steps">
+        <div class="step"><h4>Де завершується покупка</h4><p>Власний кошик (Junglück, ELASTEN, The Ordinary), сторонній віджет за згодою на cookies (Eucerin) або B2B-заявка (Bryhel).</p><span class="src"><a href="screens/junglueck-product-longevity-creme--fold.png">Junglück</a> · <a href="screens/eucerin-hyaluron-filler-tagespflege--online-bestellen.png">Eucerin</a> · <a href="https://bryhel.com/">Bryhel</a></span></div>
+        <div class="step"><h4>Чим підкріплюють довіру</h4><p>Клінічна риторика (Eucerin), публікації й лабораторний контроль (ELASTEN), 1259 відгуків (The Ordinary), мале дослідження і Dermatest (Junglück).</p><span class="src"><a href="https://www.elasten.de/pages/wissenschaftsstudien">ELASTEN</a> · <a href="screens/theordinary-multi-peptide-ha--fold-clean.png">The Ordinary</a> · <a href="screens/junglueck-product-longevity-creme--full.jpg">Junglück</a></span></div>
+        <div class="step"><h4>Ціна і формат</h4><p>21 € за сироватку, 39,90 € за крем, 99 € за місячний курс. Ціни Eucerin: <span class="tbd">дані не підтверджені</span>.</p><span class="src"><a href="screens/theordinary-multi-peptide-ha--fold-clean.png">The Ordinary</a> · <a href="screens/junglueck-product-longevity-creme--fold.png">Junglück</a> · <a href="screens/elasten-product--full.jpg">ELASTEN</a></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s-peach">
+  <div class="wrap">
+    <h2 class="display" style="text-align:center">Перші екрани</h2>
+    <p class="lead" style="margin:18px auto 0;text-align:center">Натисніть на скрін, щоб відкрити всю сторінку. Bryhel без скріна: сервер повертає 502 на Playwright.</p>
+    <div class="arches">
+      <a class="arch-card" href="screens/junglueck-home--full.jpg"><figure><div class="arch"><img loading="lazy" src="screens/junglueck-home--fold-clean.png" alt="Junglück, головна"></div><figcaption><b>Junglück</b>Головна: розпродаж і таймер</figcaption></figure></a>
+      <a class="arch-card" href="screens/junglueck-product-longevity-creme--full.jpg"><figure><div class="arch"><img loading="lazy" src="screens/junglueck-product-longevity-creme--fold-clean.png" alt="Junglück, крем"></div><figcaption><b>Junglück</b>Крем: ціна, кнопка покупки, гарантія</figcaption></figure></a>
+      <a class="arch-card" href="screens/eucerin-hyaluron-filler-series--full.jpg"><figure><div class="arch"><img loading="lazy" src="screens/eucerin-hyaluron-filler-series--fold-clean.png" alt="Eucerin"></div><figcaption><b>Eucerin</b>Обіцянка в заголовку</figcaption></figure></a>
+      <a class="arch-card" href="screens/eucerin-hyaluron-filler-tagespflege--online-bestellen.png"><figure><div class="arch"><img loading="lazy" src="screens/eucerin-hyaluron-filler-tagespflege--online-bestellen.png" alt="Eucerin, вікно згоди"></div><figcaption><b>Eucerin</b>«Online bestellen» → вікно згоди на сторонній сервіс</figcaption></figure></a>
+      <a class="arch-card" href="screens/elasten-home--full.jpg"><figure><div class="arch"><img loading="lazy" src="screens/elasten-home--fold.png" alt="ELASTEN"></div><figcaption><b>ELASTEN</b>«Ритуал» і «клінічні дослідження»</figcaption></figure></a>
+      <a class="arch-card" href="screens/elasten-product--full.jpg"><figure><div class="arch"><img loading="lazy" src="screens/elasten-product--fold.png" alt="ELASTEN, продукт"></div><figcaption><b>ELASTEN</b>Пакети і підписка</figcaption></figure></a>
+      <a class="arch-card" href="screens/theordinary-home--full.jpg"><figure><div class="arch"><img loading="lazy" src="screens/theordinary-home--fold.png" alt="The Ordinary"></div><figcaption><b>The Ordinary</b>Головна: подарунок</figcaption></figure></a>
+      <a class="arch-card" href="screens/theordinary-multi-peptide-ha--full.jpg"><figure><div class="arch"><img loading="lazy" src="screens/theordinary-multi-peptide-ha--fold-clean.png" alt="The Ordinary, продукт"></div><figcaption><b>The Ordinary</b>21 €, 1259 відгуків, EN-вставки</figcaption></figure></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 БЕНЧМАРК ============ -->
+<section class="s-light" id="benchmark">
+  <div class="wrap">
+    <p class="eyebrow">02 · Бенчмарк</p>
+    <h2 class="h2">Вимір: «<span class="mark">Омолодження</span>: чи видно одразу».</h2>
+    <p class="lead">Людина не бачить, <em>який</em> результат отримає, <em>коли</em> його помітить і <em>чим це доведено</em>.</p>
+    <p class="src"><a href="https://github.com/natocheiev/Noviolan-web/blob/main/research/notes/05-benchmark.md">05-benchmark</a></p>
+
+    <div class="table-wrap">
+      <table class="score">
+        <thead><tr><th style="text-align:left">Критерій (1–5)</th><th>SkinCeuticals</th><th>Invisalign</th><th>CurrentBody</th><th>Noom</th><th>Olay</th></tr></thead>
+        <tbody>
+          <tr><th>K1 Обіцянка на першому екрані</th><td>3</td><td>4</td><td>4</td><td>3</td><td>3</td></tr>
+          <tr><th>K2 Конкретність результату</th><td>5</td><td>3</td><td>4</td><td>4</td><td>2</td></tr>
+          <tr><th>K3 Часова шкала</th><td>5</td><td>4</td><td>4</td><td>4◐</td><td>2</td></tr>
+          <tr><th>K4 Сила доказу</th><td>4</td><td>3</td><td>2</td><td>3</td><td>2</td></tr>
+          <tr><th>K5 Умови поруч із цифрою</th><td>5</td><td>4</td><td>1</td><td>3</td><td>2</td></tr>
+          <tr><th>K6 Візуалізація результату</th><td>3</td><td>5</td><td>2</td><td>1</td><td>2</td></tr>
+          <tr><th>K7 Персоналізація очікування</th><td>2</td><td>5</td><td>2</td><td>4◐</td><td>4</td></tr>
+          <tr><th>K8 Чесні межі</th><td>4</td><td>4</td><td>1</td><td>5</td><td>2</td></tr>
+          <tr class="total"><th>Сума з 40</th><td>31</td><td>32</td><td>20</td><td>27</td><td>19</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="src">◐ — квіз не проходили, оцінено за видимою частиною. Hims із бенчмарку випав: сайт повертає 403, тому <span class="tbd">дані не підтверджені</span>.</p>
+
+    <div class="arches">
+      <a class="arch-card" href="screens/bench-skinceuticals-de-p-tiox-cream--full.jpg"><figure><div class="arch"><img loading="lazy" src="screens/bench-skinceuticals-de-age-interrupter-advanced--fold-clean.png" alt="SkinCeuticals"></div><figcaption><b>SkinCeuticals</b>Шкала по тижнях: −21 % по всій групі (77 учасників, 12 тижнів)</figcaption></figure></a>
+      <a class="arch-card" href="screens/bench-invisalign-de-smileview--full.jpg"><figure><div class="arch"><img loading="lazy" src="screens/bench-invisalign-de-smileview--fold-clean.png" alt="Invisalign"></div><figcaption><b>Invisalign</b>«Schon jetzt dein mögliches neues Lächeln sehen.»</figcaption></figure></a>
+      <a class="arch-card" href="screens/bench-noom-home--full.jpg"><figure><div class="arch"><img loading="lazy" src="screens/bench-noom-home--fold.png" alt="Noom"></div><figcaption><b>Noom</b>«Die Ergebnisse variieren…», «0,5–1 kg pro Woche»</figcaption></figure></a>
+      <a class="arch-card" href="screens/bench-currentbody-de-led-mask--full.jpg"><figure><div class="arch"><img loading="lazy" src="screens/bench-currentbody-de-led-mask--fold.png" alt="CurrentBody"></div><figcaption><b>CurrentBody</b>«−37 % Falten in 8 Wochen» без умов (антиприклад)</figcaption></figure></a>
+      <a class="arch-card" href="screens/bench-olay-skin-advisor--full.jpg"><figure><div class="arch"><img loading="lazy" src="screens/bench-olay-skin-advisor--fold.png" alt="Olay"></div><figcaption><b>Olay Skin Advisor</b>Обіцянка рутини, а не результату</figcaption></figure></a>
+    </div>
+
+    <div class="process">
+      <div class="process-head"><span class="num">3</span><h3 class="h2" style="margin:0">Механізми для MVP</h3></div>
+      <div class="line"></div>
+      <div class="steps">
+        <div class="step"><h4>Шкала по часу</h4><p>SkinCeuticals: «Ab der ersten Anwendung» → «In 4 Wochen» → «In 12 Wochen». «До −33 %» стосується найкращих 29 % учасників, а по всій групі −21 %.</p><p class="muted">Закриває саме те, чого ринок не показує, і дає цифру з умовами в межах HWG і UWG.</p><span class="src"><a href="screens/bench-skinceuticals-de-p-tiox-cream--full.jpg">повний скрін</a> · <a href="https://www.skinceuticals.de/p-tiox-anti-wrinkle-cream/S134.html">сторінка</a></span></div>
+        <div class="step"><h4>Чесні межі</h4><p>Noom і Invisalign: «Die Ergebnisse variieren…», «Behandlungszeiten können … variieren», розкрито склеєні фото «до/після».</p><p class="muted">Скептичний німецький покупець довіряє обмеженій обіцянці більше, ніж гучній.</p><span class="src"><a href="screens/bench-noom-home--fold.png">Noom</a> · <a href="screens/bench-invisalign-de-home--full.jpg">Invisalign</a></span></div>
+        <div class="step"><h4>Підписані «до/після» і підбір</h4><p>Invisalign і Olay: реальні результати з умовами і легкий підбір без email. Проходження квізів: <span class="tbd">дані не підтверджені</span>.</p><p class="muted">Візуальний доказ і «прогноз для мене» тримаються на тих самих реальних даних.</p><span class="src"><a href="screens/bench-invisalign-de-smileview--fold-clean.png">Invisalign</a> · <a href="screens/bench-olay-skin-advisor--fold.png">Olay</a></span></div>
+      </div>
+    </div>
+
+    <div class="note"><b>Не спрацює: симуляція «подивись на себе молодшою»</b> (SmileView, AI-селфі). У Invisalign вона спирається на лікувальний план. У крему ефект — близько −21 % за 12 тижнів, тож «омолоджене» селфі неминуче його перебільшить. Це ризик оманливої реклами за UWG, порушення Регламенту ЄС 655/2013, а фото обличчя — біометричні дані за DSGVO, ст. 9.
+      <span class="src"><a href="screens/bench-invisalign-de-smileview--fold-clean.png">SmileView</a> · <a href="screens/bench-skinceuticals-de-p-tiox-cream--full.jpg">SkinCeuticals</a></span></div>
+  </div>
+</section>
+
+<!-- ============ 03 ПАТЕРНИ ============ -->
+<section class="s-sand2" id="patterns">
+  <div class="wrap">
+    <p class="eyebrow">03 · Патерни</p>
+    <h2 class="h2">Переконати, що крем дасть <span class="mark">видиме омолодження</span>, і довести до покупки на одній сторінці.</h2>
+    <p class="lead">Ключова задача з брифу.</p>
+    <p class="src"><a href="https://github.com/natocheiev/Noviolan-web/blob/main/CLAUDE.md">CLAUDE.md</a>, розділи 2–3 · <a href="https://github.com/natocheiev/Noviolan-web/blob/main/research/notes/06-patterns.md">06-patterns</a></p>
+
+    <div class="picks">
+      <div class="pick best"><p class="eyebrow">Обрано</p><h3>№2 «Спочатку результат»</h3><p>Сторінка будується навколо виміряного результату з умовами, а пропозиція йде після доказу.</p></div>
+      <div class="pick"><p class="eyebrow">Другий, за умови</p><h3>№3 Квіз-воронка</h3><p>Якщо буде кілька варіантів крему або мобільний трафік із Meta чи TikTok. Тоді квіз стоїть усередині №2, а не замість нього.</p></div>
+      <div class="pick out"><p class="eyebrow">Не підходить</p><h3>№4 Соціальний доказ</h3><p>Продукт новий, відгуків немає, а вигадувати їх заборонено брифом і законом (UWG).</p></div>
+    </div>
+
+    <div class="process">
+      <div class="process-head"><span class="num">3</span><h3 class="h2" style="margin:0">Чому «спочатку результат»</h3></div>
+      <div class="line"></div>
+      <div class="steps">
+        <div class="step"><h4>Найслабший вимір</h4><p>Закриває вісь 3 матриці й прогалину з бенчмарку.</p><span class="src"><a href="#competitors">§1</a> · <a href="#benchmark">§2</a></span></div>
+        <div class="step"><h4>Аудиторія і закон</h4><p>Скептичний покупець і юридичні рамки брифу: цифри лише з доказами, без медичних обіцянок.</p><span class="src"><a href="https://github.com/natocheiev/Noviolan-web/blob/main/CLAUDE.md">CLAUDE.md</a>, розділи 3 і 7 · <a href="https://github.com/natocheiev/Noviolan-web/blob/main/research/notes/03-competitors.md">03, Öko-Test</a></span></div>
+        <div class="step"><h4>Простий MVP</h4><p>Лягає на чернетку структури з брифу і не залежить від відгуків, квізу чи пробників.</p><span class="src"><a href="https://github.com/natocheiev/Noviolan-web/blob/main/CLAUDE.md">CLAUDE.md</a>, розділ 5</span></div>
+      </div>
+    </div>
+    <div class="note"><b>Умова:</b> потрібні реальні дані досліджень Noviolan. Зараз вони <span class="tbd">не підтверджені</span>, у брифі на їхньому місці стоїть <code>[TBD]</code>.</div>
+  </div>
+</section>
+
+<!-- ============ 04 ВИСНОВКИ ============ -->
+<section class="s-light" id="conclusions">
+  <div class="wrap">
+    <p class="eyebrow">04 · Висновки</p>
+    <h2 class="h2">Прогалини → <span class="mark">гіпотези</span>.</h2>
+    <p class="lead">Формат: <em>якщо зробимо X, то побачимо Y, бо Z</em>. Метрики залежать від цільової дії, яку ще не визначено (бриф, розділ 2).</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Прогалина</th><th>Гіпотеза</th><th>Звідки випливає</th></tr></thead>
+        <tbody>
+          <tr><th>H1</th><td>Обіцянку сховано: перший екран продає знижку або ритуал</td><td><b>Якщо</b> на першому екрані показати конкретний результат зі строком і умовами, <b>то</b> більше людей дійде до блоку ціни, <b>бо</b> одразу видно, навіщо гортати далі</td><td><span class="src"><a href="#competitors">§1</a>, патерн 2 · <a href="#benchmark">§2</a>, механізм 1</span></td></tr>
+          <tr><th>H2</th><td>Докази — самооцінка без умов</td><td><b>Якщо</b> під цифрою дати умови і результат усієї групи, <b>то</b> на блоці результатів буде менше відмов і запитань, <b>бо</b> скептик перевіряє умови</td><td><span class="src"><a href="#competitors">§1</a>, відмінність 2 · <a href="#benchmark">§2</a>, механізм 1</span></td></tr>
+          <tr><th>H3</th><td>Межі обіцянки майже ніхто не називає (CurrentBody 1/5, Olay 2/5)</td><td><b>Якщо</b> додати рядок «результати різняться, крем не замінює ін'єкції», <b>то</b> конверсія не впаде, а зросте, <b>бо</b> обмежена обіцянка звучить правдивіше</td><td><span class="src"><a href="#benchmark">§2</a>, механізм 2</span></td></tr>
+          <tr><th>H4</th><td>Персонального прогнозу в косметиці майже немає (K7 = 2)</td><td><b>Якщо</b> додати квіз на 3 питання, <b>то</b> конверсія зросте <b>лише</b> за кількох варіантів крему або мобільного трафіку, а інакше впаде</td><td><span class="src"><a href="#benchmark">§2</a>, механізм 3 · <a href="#patterns">§3</a></span></td></tr>
+          <tr><th>H5</th><td>Покупка обривається на сайті бренду (Eucerin)</td><td><b>Якщо</b> завершувати покупку у власному кошику, з гарантією поруч із кнопкою, <b>то</b> завершених покупок буде більше, <b>бо</b> немає розриву і зайвої згоди</td><td><span class="src"><a href="#competitors">§1</a>, відмінність 1, патерн 3 · <a href="#patterns">§3</a></span></td></tr>
+          <tr><th>H6</th><td>Мова і тон неоднорідні (The Ordinary DE+EN, Bryhel без DE)</td><td><b>Якщо</b> зробити сторінку повністю німецькою з одним звертанням, <b>то</b> довіра буде вищою. Вибір між «du» і «Sie»: <span class="tbd">дані не підтверджені</span></td><td><span class="src"><a href="#competitors">§1</a>, вісь 5</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note"><b>Спершу закрити питання до PM:</b> цільова дія · реальні дані досліджень Noviolan · роль Bryhel. <span class="src"><a href="https://github.com/natocheiev/Noviolan-web/blob/main/research/notes/04-matrix.md">04-matrix</a></span></div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div>
+  <span>Noviolan research</span><span>Омолодження</span><span>Результат · Строк · Доказ</span><span>Noviolan research</span><span>Омолодження</span><span>Результат · Строк · Доказ</span><span>Noviolan research</span><span>Омолодження</span><span>Результат · Строк · Доказ</span>
+  <span>Noviolan research</span><span>Омолодження</span><span>Результат · Строк · Доказ</span><span>Noviolan research</span><span>Омолодження</span><span>Результат · Строк · Доказ</span><span>Noviolan research</span><span>Омолодження</span><span>Результат · Строк · Доказ</span>
+</div></div>
 
 <footer>
-  Джерело тексту — <a href="https://github.com/natocheiev/Noviolan-web/blob/main/research/research.md">research/research.md</a>. Скріни з публічних сторінок, знято через Playwright 2026-11-30, локаль de-DE.
+  <div class="wrap foot">
+    <div>
+      <h2>Звідки дані</h2>
+      <a class="go light" href="https://github.com/natocheiev/Noviolan-web/blob/main/research/research.md"><i></i>research.md</a>
+    </div>
+    <div class="divider"></div>
+    <dl>
+      <div><dt>Нотатки</dt><dd><a href="https://github.com/natocheiev/Noviolan-web/tree/main/research/notes">research/notes/</a></dd></div>
+      <div><dt>Скріни</dt><dd><a href="https://github.com/natocheiev/Noviolan-web/tree/main/research/screens">research/screens/</a></dd></div>
+      <div><dt>Зібрано</dt><dd>2026-11-30 · Playwright, de-DE</dd></div>
+      <div><dt>Бриф</dt><dd><a href="https://github.com/natocheiev/Noviolan-web/blob/main/CLAUDE.md">CLAUDE.md</a></dd></div>
+    </dl>
+  </div>
 </footer>
+<div class="copy">Noviolan · Research 2026</div>
 
-</main>
 </body>
 </html>
