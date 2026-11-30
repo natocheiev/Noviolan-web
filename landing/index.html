@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noviolan – Prototípus</title>
+<meta name="robots" content="noindex">
+<!--
+  Prototyp nach TZ: https://docs.google.com/document/d/1qzBCOW-hrNZ44NQ0Yrj08Uu8Kqd-e9_gahqA-_q5t1g
+  Basis-Design: landing.love/sites/bryhel · GEO: Ungarn · Texte aus dem TZ (Ungarisch).
+  Schritte des TZ sind unten als "TZ 1" … "TZ 10" markiert. Palette wie bryhel.com.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+  (function () {
+    var p = new URLSearchParams(location.search);
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce && p.get('intro') !== '0') document.documentElement.classList.add('intro-on');
+  })();
+</script>
+<style>
+/* Roslindale (vom Kunden bereitgestellt) – Überschriften wie auf bryhel.com */
+@font-face { font-family: "Roslindale"; src: url("assets/fonts/RoslindaleText-Regular.woff2") format("woff2"), url("assets/fonts/RoslindaleText-Regular.woff") format("woff"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Roslindale"; src: url("assets/fonts/RoslindaleText-Italic.woff2") format("woff2"), url("assets/fonts/RoslindaleText-Italic.woff") format("woff"); font-weight: 400; font-style: italic; font-display: swap; }
+
+/* Palette wie bryhel.com */
+:root {
+  --ink: #1C1C1C;          /* Text, Platten, Kopfleiste */
+  --cream: #F6EFE2;        /* Intro, Text auf Dunkel */
+  --arch: #FFFDF0;         /* Bögen */
+  --greige: #C9C5B9;       /* Hero */
+  --sand-top: #CCC8BB;     /* Abschnitts-Verlauf oben */
+  --sand-bot: #E3DAC5;     /* Abschnitts-Verlauf unten */
+  --peach: #E5C9B8;        /* Bögen-Abschnitt */
+  --beige: #E9D7C3;
+  --soft: #4A4842;
+  --line: #1C1C1C;
+  --ring: rgba(28,28,28,.14);
+  --serif: "Roslindale", "Times New Roman", serif;
+  --sans: Inter, "Helvetica Neue", Arial, sans-serif;
+  --ease: cubic-bezier(.76, 0, .24, 1);
+  --wrap: 1280px;
+  --pad: max(64px, calc((100vw - var(--wrap)) / 2 + 64px));
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--sand-bot); color: var(--ink); font: 400 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 64px; }
+section { position: relative; scroll-margin-top: 80px; }
+.sand { background: linear-gradient(180deg, var(--sand-top), var(--sand-bot)); }
+
+.display { font: 400 clamp(56px, 6.2vw, 96px)/1.06 var(--serif); letter-spacing: -.035em; margin: 0; }
+.h2 { font: 400 clamp(46px, 5vw, 80px)/1.04 var(--serif); letter-spacing: -.03em; margin: 0; }
+.text { color: var(--soft); max-width: 480px; }
+.text p { margin: 0 0 14px; }
+mark { color: var(--cream); padding: 0 .1em; background: linear-gradient(var(--ink), var(--ink)) left center / 100% 100% no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.tbd { display: inline-block; font: 600 10.5px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; border: 1px dashed currentColor; border-radius: 5px; padding: 4px 7px; opacity: .8; vertical-align: middle; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* Platzhalter für Bilder, die laut TZ generiert werden */
+.gen { position: relative; overflow: hidden; display: grid; place-items: center;
+  background: radial-gradient(120% 80% at 30% 20%, rgba(255,255,255,.6), transparent 60%), radial-gradient(90% 70% at 80% 90%, rgba(229,201,184,.8), transparent 65%), linear-gradient(160deg, #EDE6DA, #D6CDBE); }
+.gen::after { content: attr(data-gen); margin: 12px; padding: 6px 9px; border-radius: 5px; font: 600 10.5px/1.3 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--ink); background: rgba(255,253,240,.85); border: 1px dashed rgba(28,28,28,.45); }
+
+/* ====== Button wie bryhel.com: Kreis mit Ring + Pfeil → Hover: Pille mit Punkt ====== */
+.btn { position: relative; display: inline-flex; align-items: center; gap: 14px; height: 56px; padding-right: 28px; text-decoration: none; cursor: pointer; border: 0; background: none; font: 600 16px/1 var(--sans); color: var(--ink); isolation: isolate; }
+.btn::before { content: ""; position: absolute; z-index: -1; left: 0; top: 0; bottom: 0; width: 56px; border-radius: 28px; background: var(--ink); transition: width .55s var(--ease); }
+.btn:hover::before, .btn:focus-visible::before { width: 100%; }
+.btn .ic { position: relative; width: 56px; height: 56px; flex: none; display: grid; place-items: center; color: var(--cream); }
+.btn .ic::before { content: ""; position: absolute; left: 50%; top: 50%; width: 40px; height: 40px; border: 1.5px solid var(--cream); border-radius: 50%; transform: translate(-50%, -50%); transition: width .45s var(--ease), height .45s var(--ease), background .3s; }
+.btn:hover .ic::before, .btn:focus-visible .ic::before { width: 12px; height: 12px; background: var(--cream); }
+.btn .ic svg { width: 20px; height: 20px; position: relative; transition: opacity .2s, transform .45s var(--ease); }
+.btn:hover .ic svg, .btn:focus-visible .ic svg { opacity: 0; transform: scale(.4); }
+.btn .lb { transition: color .35s; }
+.btn:hover .lb, .btn:focus-visible .lb { color: var(--cream); }
+.btn:focus-visible { outline: none; }
+
+/* ====== Kopfleiste ====== */
+.bar { position: fixed; top: 10px; left: 10px; right: 10px; z-index: 50; border-radius: 6px; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 28px; height: 58px; background: var(--ink); color: var(--cream); }
+.logo { font: 700 24px/1 var(--sans); letter-spacing: .02em; text-decoration: none; }
+.bar nav { display: flex; align-items: center; gap: 30px; }
+.bar nav a { font: 500 11.5px/1 var(--sans); letter-spacing: .08em; text-decoration: none; text-underline-offset: 6px; }
+.bar nav a:not(.pill):hover { text-decoration: underline; }
+.pill { border: 1px solid currentColor; border-radius: 999px; padding: 9px 20px; transition: background .25s, color .25s; }
+.pill:hover { background: var(--cream); color: var(--ink); }
+
+/* ====== Intro (TZ 1) ====== */
+.intro { display: none; }
+html.intro-on .intro, .intro.live { display: block; position: fixed; inset: 0; z-index: 200; background: var(--cream); transition: background-color .5s ease; }
+html.intro-on body { overflow: hidden; }
+.intro-logo { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; font: 700 44px/1 var(--sans); letter-spacing: .02em; color: var(--ink); opacity: 0; transition: opacity .6s ease; }
+.intro-panel { position: absolute; inset: 10px; background: var(--ink); clip-path: inset(100% 0 0 0 round 6px); transition: clip-path .85s var(--ease); }
+.intro-panel .intro-logo { color: var(--cream); opacity: 1; top: calc(50% - 10px); }
+.intro-line { width: 100px; height: 1px; margin-top: 16px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 1s var(--ease); }
+.intro.s1 > .intro-logo { opacity: 1; }
+.intro.s2 .intro-panel { clip-path: inset(0 round 6px); }
+.intro.s3 .intro-line { transform: scaleX(1); }
+.intro.s4 .intro-panel { clip-path: inset(0 0 var(--to-bar, 90%) 0 round 6px); transition-duration: .9s; }
+.intro.s4 .intro-panel .intro-logo { opacity: 0; transition: opacity .3s; }
+.intro.s4 > .intro-logo { opacity: 0; transition: opacity .2s; }
+.intro.s5 { background-color: transparent; }
+html.intro-on .bar > * { opacity: 0; }
+.bar > * { transition: opacity .5s ease; }
+
+.split .w { display: inline-block; white-space: nowrap; }
+.split .c { display: inline-block; }
+html.intro-on .hero .split .c { opacity: 0; transform: translateY(.22em); filter: blur(8px); }
+html.intro-on .hero .split mark { background-size: 0% 100%; }
+.hero .split .c { transition: opacity .7s ease, transform .9s cubic-bezier(.2,.7,.2,1), filter .7s ease; }
+.hero .split mark { transition: background-size .8s var(--ease); }
+html.intro-on .hero-media { opacity: 0; transform: scale(1.04); }
+.hero-media { transition: opacity 1.2s ease, transform 1.6s cubic-bezier(.2,.7,.2,1); }
+html.intro-on .hero .rv { opacity: 0; transform: translateY(24px); }
+
+/* ====== TZ 2+3: Erster Screen + Bestellformular ====== */
+.hero { min-height: 100vh; display: flex; align-items: center; padding: 110px 0 60px; overflow: hidden; background: var(--greige); }
+.hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; width: 100%; }
+.hero .btn { margin-top: 34px; }
+.hero-media img { width: 118%; max-width: none; margin-left: -6%;
+  -webkit-mask-image: radial-gradient(ellipse 54% 58% at 50% 52%, #000 60%, transparent 96%);
+          mask-image: radial-gradient(ellipse 54% 58% at 50% 52%, #000 60%, transparent 96%); }
+.order { margin-top: 36px; max-width: 520px; background: var(--arch); border: 1px solid var(--ink); border-radius: 12px; padding: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; scroll-margin-top: 90px; }
+.order .price { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; margin-bottom: 6px; font-size: 13px; }
+.order .price s { opacity: .6; }
+.order .disc { margin-left: auto; background: var(--ink); color: var(--cream); font: 700 12px/1 var(--sans); padding: 6px 9px; border-radius: 4px; letter-spacing: .04em; }
+.order label { display: grid; gap: 6px; font: 500 11.5px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--soft); }
+.order input { font: 400 15px/1 var(--sans); padding: 13px 14px; border: 1px solid rgba(28,28,28,.3); border-radius: 8px; background: #fff; color: var(--ink); }
+.order input:focus { outline: 2px solid var(--ink); outline-offset: 0; }
+.order .btn { grid-column: 1 / -1; justify-self: start; margin-top: 8px; }
+.order .fine { grid-column: 1 / -1; font-size: 11.5px; color: var(--soft); margin: 2px 0 0; }
+
+/* ====== TZ 4: Laufband ====== */
+.ticker { background: var(--greige); border-top: 1px solid rgba(28,28,28,.2); border-bottom: 1px solid rgba(28,28,28,.2); overflow: hidden; padding: 30px 0; white-space: nowrap; }
+.ticker .track { display: inline-flex; animation: run 30s linear infinite; }
+.ticker span { font: 400 46px/1 var(--serif); padding: 0 56px; letter-spacing: -.02em; }
+.ticker span:nth-child(even) { font: 700 30px/46px var(--sans); letter-spacing: .1em; }
+@keyframes run { to { transform: translateX(-50%); } }
+
+/* ====== TZ 5a ====== */
+.sec { padding: 130px 0; }
+.about { display: grid; grid-template-columns: 1fr 1fr; gap: 90px; align-items: center; }
+.about-media { position: relative; height: 560px; }
+.about-media .tall { position: absolute; left: 0; top: 0; width: 64%; height: 82%; border-radius: 6px; }
+.about-media .small { position: absolute; left: 50%; bottom: 0; width: 38%; height: 50%; object-fit: cover; border-radius: 6px; box-shadow: 0 20px 40px -24px rgba(0,0,0,.5); }
+.about .h2 { margin-bottom: 30px; }
+
+/* ====== TZ 5b: Stadien – wie bryhel.com „A process that guarantees success“:
+   vertikales Scrollen bewegt die Reihe seitwärts, Ziffer rollt, Ring füllt sich ====== */
+.process { background: linear-gradient(180deg, var(--sand-top), var(--beige)); }
+.process-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: 7vh; padding-top: 70px; }
+.process-head { padding: 0 var(--pad); }
+.process-head .h2 { font-size: clamp(54px, 6.4vw, 108px); line-height: 1; }
+.process-head .l1 { display: block; }
+.process-head .l2 { display: flex; align-items: center; gap: .32em; padding-left: 1.6em; }
+.counter { position: relative; width: 1.42em; height: 1.42em; flex: none; display: grid; place-items: center; }
+.counter svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.counter circle { fill: none; stroke-width: 1.4; }
+.counter .base { stroke: var(--ring); }
+.counter .prog { stroke: var(--ink); stroke-linecap: round; }
+.digits { height: 1em; overflow: hidden; font-size: .62em; line-height: 1; }
+.digits span { display: block; height: 1em; text-align: center; transition: transform .7s var(--ease); }
+.track { position: relative; display: flex; padding-left: var(--pad); will-change: transform; width: max-content; }
+.track::before { content: ""; position: absolute; left: 0; right: -100vw; top: 9px; height: 1px; background: var(--line); }
+.stage { width: 60vw; max-width: 900px; padding: 64px 7vw 0 0; position: relative; }
+.stage::before { content: ""; position: absolute; top: 0; left: -9px; width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--ink); background: var(--arch); transition: background .4s; }
+.stage.on::before { background: var(--ink); }
+.stage .age { font: 600 12px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--soft); margin-bottom: 16px; }
+.stage h3 { font: 400 clamp(40px, 4vw, 68px)/1.05 var(--serif); letter-spacing: -.03em; margin: 0 0 26px; }
+.stage p { color: var(--soft); margin: 0; font-size: clamp(17px, 1.35vw, 22px); line-height: 1.6; max-width: 36em; }
+
+/* ====== TZ 6 + 9: Statement + Cremeabstrich ====== */
+.statement { display: grid; grid-template-columns: 1.25fr 1fr; gap: 60px; align-items: center; min-height: 92vh; }
+.statement .h2 { font-size: clamp(40px, 4.2vw, 66px); line-height: 1.1; }
+.smear { aspect-ratio: 1; border-radius: 48% 52% 38% 62% / 56% 40% 60% 44%; }
+
+/* ====== TZ 7 + 10: Bögen wie bryhel.com „Our Products“ – Titel hinter den Bögen,
+   Reihe läuft beim Scrollen seitwärts ====== */
+.arches-sec { background: var(--peach); padding: 110px 0 130px; overflow: hidden; }
+.arches-sec .big { position: relative; z-index: 1; font: 400 clamp(52px, 7vw, 132px)/.95 var(--serif); max-width: 16em; letter-spacing: -.04em; margin: 0; padding: 0 var(--pad); }
+.arches-row { position: relative; z-index: 2; display: flex; gap: 2vw; margin-top: -.36em; font-size: clamp(52px, 7vw, 132px); padding-left: 2vw; width: max-content; will-change: transform; }
+.arch { width: 25vw; min-width: 260px; height: 29vw; min-height: 300px; background: var(--arch); border: 1px solid var(--ink); border-radius: 12.5vw 12.5vw 10px 10px / 12.5vw 12.5vw 10px 10px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 0 2vw 2.2vw; gap: 1.6vw; font-size: 16px; }
+.arch .gen { width: 62%; aspect-ratio: 4/5; border-radius: 999px 999px 8px 8px; }
+.arch .gen::after { font-size: 9.5px; }
+.arch h3 { font: 400 clamp(22px, 1.9vw, 32px)/1.1 var(--serif); letter-spacing: -.02em; margin: 0; text-align: center; min-height: 2.2em; display: flex; align-items: center; }
+
+/* ====== TZ 8 ====== */
+.innov .h2 { text-align: center; margin-bottom: 60px; }
+.innov-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 90px; align-items: center; }
+.innov-photos { display: grid; grid-template-columns: 1.4fr 1fr; gap: 14px; align-items: end; }
+.innov-photos img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 6px; }
+.innov-photos img + img { aspect-ratio: 3/4.4; }
+.innov .text { max-width: 560px; }
+
+/* ====== Cursor-Punkt wie bryhel.com ====== */
+.cursor { position: fixed; left: 0; top: 0; z-index: 300; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; background: rgba(28,28,28,.08); pointer-events: none; display: grid; place-items: center; opacity: 0; transition: opacity .3s; }
+.cursor::after { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--ink); }
+.cursor.show { opacity: 1; }
+@media (hover: none) { .cursor { display: none; } }
+
+.replay { position: fixed; right: 18px; bottom: 18px; z-index: 100; width: 42px; height: 42px; border-radius: 50%; border: 0; cursor: pointer; background: rgba(28,28,28,.85); color: var(--cream); font-size: 16px; }
+.toast { position: fixed; left: 50%; bottom: 30px; z-index: 101; transform: translate(-50%, 12px); opacity: 0; background: var(--ink); color: var(--cream); font-size: 14px; padding: 12px 18px; border-radius: 10px; transition: opacity .3s, transform .3s; pointer-events: none; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+.rv { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
+.rv.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .rv { opacity: 1; transform: none; transition: none; }
+  .ticker .track { animation: none; }
+  html { scroll-behavior: auto; }
+}
+
+
+/* ====== Runde Pfeil-Buttons (bryhel.com) ====== */
+.circ { width: 70px; height: 70px; border-radius: 50%; border: 1px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; display: grid; place-items: center; transition: background .3s, color .3s; flex: none; }
+.circ:hover { background: var(--ink); color: var(--cream); }
+.circ svg { width: 28px; height: 28px; }
+.circ.sm { width: 52px; height: 52px; }
+.circ.sm svg { width: 20px; height: 20px; }
+
+/* ====== TZ 10: Karussell wie „Discover our range of products“ ====== */
+.range { padding: 90px 0 110px; overflow: hidden; }
+.range-kicker { text-align: center; font-size: 17px; margin: 0; }
+.range-stage { position: relative; height: min(46vw, 660px); margin-top: 30px; }
+.range-stage .circ { position: absolute; top: 38%; z-index: 3; }
+.range-stage .prev { left: 5vw; } .range-stage .next { right: 5vw; }
+.range-items { position: absolute; inset: 0; }
+.r-item { position: absolute; left: 50%; top: 0; width: 34vw; height: 100%; margin-left: -17vw; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 2vw 0 0; transition: transform .9s var(--ease), opacity .6s ease; }
+.r-item .gen { width: 14vw; aspect-ratio: 3/4; border-radius: 999px 999px 18px 18px; transition: transform .9s var(--ease); box-shadow: 0 30px 40px -30px rgba(28,28,28,.4); }
+.r-item .gen::after { font-size: 9.5px; }
+.r-item h3 { font: 400 clamp(40px, 4.6vw, 78px)/1 var(--serif); letter-spacing: -.035em; margin: 0; padding: .12em .22em .16em; border-radius: 10px; transition: background .5s, color .5s; white-space: nowrap; }
+.r-item.on h3 { background: var(--ink); color: var(--cream); }
+.r-item.l .gen { transform: rotate(-16deg); } .r-item.r .gen { transform: rotate(16deg); }
+.r-item.l h3 { align-self: flex-start; } .r-item.r h3 { align-self: flex-end; }
+.r-item.off { opacity: 0; pointer-events: none; }
+
+/* ====== TZ 11: Karten wie „Who we are“ ====== */
+.who { background: var(--ink); color: var(--cream); padding: 110px 0 160px; overflow: hidden; }
+.who-title { text-align: center; font: 400 clamp(64px, 8vw, 140px)/1 var(--serif); letter-spacing: -.04em; margin: 0 0 80px; }
+.who-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.4vw; padding: 0 2vw; align-items: start; }
+.who-col { display: flex; flex-direction: column; gap: 2.4vw; will-change: transform; }
+.who-col:nth-child(1) { margin-top: 12vw; } .who-col:nth-child(3) { margin-top: 22vw; }
+.card { border-radius: 44px; padding: 3vw 3vw 3.4vw; min-height: 24vw; }
+.card.outline { border: 1px solid rgba(246,239,226,.55); }
+.card.cream { background: var(--cream); color: var(--ink); }
+.card.cream.bl { border-radius: 44px 44px 44px 11vw; }
+.card.cream.tl { border-radius: 11vw 44px 44px 44px; padding-top: 5vw; }
+.card h3 { display: flex; gap: 16px; font: 400 clamp(30px, 2.6vw, 44px)/1.05 var(--serif); letter-spacing: -.03em; margin: 0 0 22px; }
+.card h3 i { flex: none; width: 12px; height: 12px; border-radius: 50%; background: currentColor; margin-top: .42em; }
+.card p { margin: 0; font-size: 15.5px; line-height: 1.6; opacity: .9; }
+
+/* ====== TZ 12: Video-Screen wie „A year from now…“ ====== */
+.wish { background: var(--peach); height: 200vh; }
+.wish-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; display: grid; place-items: center; text-align: center; }
+.wish-top, .wish-bot { position: absolute; left: 0; right: 0; margin: 0; font: 400 clamp(40px, 5.4vw, 100px)/1 var(--serif); letter-spacing: -.04em; padding: 0 4vw; z-index: 2; }
+.wish-top { top: 13vh; } .wish-bot { bottom: 9vh; z-index: 2; }
+.wish-media { position: relative; z-index: 1; width: 24vw; aspect-ratio: 1; will-change: transform; }
+.wish-media .gen { width: 100%; height: 100%; }
+
+/* ====== TZ 13: Bewertungen wie „Concept & Design“ ====== */
+.reviews { padding: 120px 0 140px; }
+.reviews .h2 { text-align: center; font-size: clamp(56px, 7vw, 120px); letter-spacing: -.04em; margin-bottom: 70px; }
+.rev-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 5vw; align-items: start; max-width: var(--wrap); margin: 0 auto; padding: 0 64px; }
+.rev-photo { position: relative; aspect-ratio: 4/4.4; background: var(--cream); overflow: hidden; }
+.rev-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.04); transition: opacity .8s ease, transform 1.2s var(--ease); }
+.rev-photo img.on { opacity: 1; transform: none; }
+.rev-nav { display: flex; align-items: center; gap: 18px; margin-bottom: 50px; }
+.rev-line { flex: 1; height: 1px; background: rgba(28,28,28,.25); position: relative; }
+.rev-line span { position: absolute; left: 0; top: 0; height: 1px; background: var(--ink); width: 25%; transition: width .6s var(--ease); }
+.rev-texts { display: grid; }
+.rev-texts blockquote { grid-area: 1 / 1; margin: 0; opacity: 0; transform: translateY(14px); transition: opacity .6s, transform .6s; pointer-events: none; }
+.rev-texts blockquote.on { opacity: 1; transform: none; pointer-events: auto; }
+.rev-texts p { font-size: 17px; line-height: 1.6; margin: 0 0 20px; max-width: 30em; }
+.rev-texts cite { font-style: normal; font-size: 14px; color: var(--soft); }
+
+@media (max-width: 860px) {
+  .range-stage { height: 120vw; }
+  .r-item { width: 70vw; margin-left: -35vw; padding-top: 14vw; }
+  .r-item .gen { width: 46vw; }
+  .r-item.l, .r-item.r { opacity: 0; }
+  .r-item h3 { align-self: center !important; font-size: 40px; }
+  .range-stage .circ { width: 52px; height: 52px; top: 30%; }
+  .who-grid { grid-template-columns: 1fr; padding: 0 20px; gap: 18px; }
+  .who-col { gap: 18px; margin-top: 0 !important; transform: none !important; }
+  .card { min-height: 0; padding: 30px 26px; border-radius: 30px !important; }
+  .card.cream.bl { border-radius: 30px 30px 30px 90px !important; } .card.cream.tl { border-radius: 90px 30px 30px 30px !important; padding-top: 50px; }
+  .wish-media { width: 56vw; }
+  .rev-grid { grid-template-columns: 1fr; padding: 0 20px; }
+}
+
+@media (max-width: 1100px) {
+  .bar nav a:not(.pill) { display: none; }
+  .wrap { padding: 0 32px; }
+  :root { --pad: 32px; }
+}
+@media (max-width: 860px) {
+  :root { --pad: 20px; }
+  .wrap { padding: 0 20px; }
+  .bar { padding: 0 16px; }
+  .hero { padding-top: 100px; }
+  .hero-grid, .about, .statement, .innov-grid { grid-template-columns: 1fr; gap: 40px; }
+  .hero-media img { width: 130%; margin-left: -15%; }
+  .order { grid-template-columns: 1fr; }
+  .sec { padding: 90px 0; }
+  .about-media { height: 420px; }
+  .statement { min-height: 0; padding: 90px 0; }
+  .smear { max-width: 320px; }
+  .process-head .l2 { padding-left: .6em; }
+  .process-sticky { justify-content: flex-start; padding-top: 96px; gap: 5vh; }
+  .process-head .h2 { font-size: 44px; }
+  .stage { width: 84vw; padding-right: 8vw; }
+  .stage p { font-size: 15px; }
+  .arch { width: 70vw; height: 84vw; border-radius: 35vw 35vw 10px 10px / 35vw 35vw 10px 10px; }
+  .ticker span { font-size: 34px; padding: 0 30px; }
+  .ticker span:nth-child(even) { font-size: 22px; line-height: 34px; }
+  .intro-logo { font-size: 34px; }
+}
+</style>
+</head>
+<body>
+
+<!-- TZ 1: Intro -->
+<div class="intro" aria-hidden="true">
+  <div class="intro-logo">NOVIOLAN</div>
+  <div class="intro-panel"><div class="intro-logo">NOVIOLAN<span class="intro-line"></span></div></div>
+</div>
+
+<!-- TZ 2: Kopfleiste -->
+<header class="bar">
+  <a class="logo" href="#top">NOVIOLAN</a>
+  <nav aria-label="Fő navigáció">
+    <a href="#termek">A TERMÉKRŐL</a>
+    <a href="#technologia">A TECHNOLÓGIA</a>
+    <a href="#tudomany">TUDOMÁNY</a>
+    <a href="#osszetetel">ÖSSZETÉTEL</a>
+    <a href="#velemenyek">VÉLEMÉNYEK</a>
+    <a class="pill" href="#rendeles">VÁSÁRLÁS</a>
+  </nav>
+</header>
+
+<main>
+<!-- TZ 2 + 3: Erster Screen + Bestellformular -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <h1 class="display split">Amikor az <mark>idő a jódra</mark> működik</h1>
+      <a class="btn rv" href="#rendeles"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="lb">Vásárlás</span></a>
+      <form class="order rv" id="rendeles" novalidate>
+        <div class="price"><s><span class="tbd">Ár TBD</span></s><span class="tbd">Ár TBD</span><span class="disc">−50%</span></div>
+        <label>Név<input name="nev" autocomplete="name" placeholder="Az Ön neve" required></label>
+        <label>Telefonszám<input name="tel" type="tel" autocomplete="tel" placeholder="+36" required></label>
+        <button class="btn" type="submit"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="lb">Vásárlás</span></button>
+        <p class="fine"><span class="tbd">Szállítás · fizetés · adatkezelés TBD</span></p>
+      </form>
+    </div>
+    <div class="hero-media">
+      <!-- TZ 3: Bild nach Vorlage generieren. Bis dahin: Produktfoto -->
+      <img src="assets/crops/duo-wide.jpg" alt="Noviolan krém tégely és doboz" width="1760" height="970">
+    </div>
+  </div>
+</section>
+
+<!-- TZ 4: Laufband -->
+<div class="ticker" aria-label="50% kedvezmény">
+  <div class="track" aria-hidden="true">
+    <span>50% KEDVEZMÉNY</span><span>50% KEDVEZMÉNY</span><span>50% KEDVEZMÉNY</span><span>50% KEDVEZMÉNY</span>
+    <span>50% KEDVEZMÉNY</span><span>50% KEDVEZMÉNY</span><span>50% KEDVEZMÉNY</span><span>50% KEDVEZMÉNY</span>
+  </div>
+</div>
+
+<!-- TZ 5a -->
+<section class="sec sand" id="termek">
+  <div class="wrap about">
+    <div class="about-media rv">
+      <div class="gen tall" data-gen="Kép TBD · krémtextúra"></div>
+      <img class="small" src="assets/photos/DSC09985.jpg" alt="Noviolan krém" loading="lazy">
+    </div>
+    <div>
+      <h2 class="h2 rv">Minimális gondozás – maximális eredmény</h2>
+      <div class="text rv"><p>Fedezze fel a tudományosan alátámasztott bőrápolást, amelyet úgy alakítottak ki, hogy a rutineljárásokat minimálisra csökkentsék, és az Ön számára a legértékesebb pillanatokat maximálisan kihasználhassa.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TZ 5b: A bőr öregedésének szakaszai (Scroll-Zeitleiste wie bryhel.com) -->
+<section class="process" id="tudomany">
+  <div class="process-sticky">
+    <div class="process-head">
+      <h2 class="h2"><span class="l1">A bőr öregedésének</span><span class="l2"><span class="counter" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="base" cx="50" cy="50" r="48"/><circle class="prog" cx="50" cy="50" r="48"/></svg><span class="digits"><span>1</span><span>2</span><span>3</span><span>4</span></span></span>szakaszai</span></h2>
+    </div>
+    <div class="track">
+      <article class="stage"><div class="age">25+</div><h3>A regeneráció lelassulása</h3><p>25 éves kor után a bőr felhámsejtjeinek megújulási ciklusa 28 napról 30–35 napra nő. A kollagénszintézis csökkenése évente körülbelül 1%-kal. Megjelennek az első mimikai ráncok (a szem körül – „libatollak”, a homlokon), a bőr alváshiány vagy stressz hatására gyorsabban veszíthet nedvességéből és elveszítheti ragyogását.</p></article>
+      <article class="stage"><div class="age">30+</div><h3>A hiányok fokozódása</h3><p>30 éves kor után a bőr kevésbé képes megőrizni a nedvességet, és csökken a rugalmassága. Lassul a vérkeringés és a nyirokelvezetés, ami reggeli duzzanathoz és sötét karikákhoz vezet a szem alatt. A mimikai ráncok statikussá válnak (nyugalmi állapotban is észrevehetők), elmélyülnek az orr-száj ráncok, megjelennek az első egyenetlen pigmentációk.</p></article>
+      <article class="stage"><div class="age">40+</div><h3>Gravitációs ptosis</h3><p>40 éves kor után a kollagén- és elasztinszálak merevekké és törékennyé válnak, mennyiségük pedig gyorsan csökken. Az arcon található zsírpárnák térfogata csökken, vagy a gravitáció hatására lefelé csúsznak. Az arc kontúrja elmosódik, „zsákok” jelennek meg, a száj sarkai és a szem külső sarkai leereszkednek, a bőr pedig szárazabbá és vékonyabbá válik.</p></article>
+      <article class="stage"><div class="age">50+</div><h3>Szerkezeti változások</h3><p>50 éves kor után a felhám és a bőr alatti réteg jelentősen elvékonyodik, csökken a faggyú- és verejtékmirigyek száma, és megzavarodik a védő lipidréteg. Még az arc csontvázának szerkezete is megváltozik (a szemgödör megnagyobbodik, az alsó állkapocs pedig kicsinyebbé válik), ami miatt a bőr szó szerint „megereszkedik”. Mély statikus ráncok és redők az egész arcon és a nyakon, kifejezett szárazság, rosacea (érhálózat), öregségi pigmentfoltok (lentigo) és a szövetek sűrűségének jelentős csökkenése.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- TZ 6 -->
+<section class="sand">
+  <div class="wrap statement">
+    <h2 class="h2 rv">Igen, a kozmetikumok képesek ellensúlyozni ezeket a folyamatokat. A <mark>Noviolan krém</mark> pedig minden egyes szakaszban észrevehetően javíthatja a bőre állapotát.</h2>
+    <div class="gen smear rv" data-gen="Kép TBD · krémkenet"></div>
+  </div>
+</section>
+
+<!-- TZ 7: Mivel működik a Noviolan? (Bögen wie „Our Products“, ohne Button) -->
+<section class="arches-sec">
+  <h2 class="big rv">MIVEL MŰKÖDIK A NOVIOLAN?</h2>
+  <div class="arches-row">
+    <article class="arch"><div class="gen" data-gen="Kép TBD"></div><h3>Mimikai ráncok a szem körül</h3></article>
+    <article class="arch"><div class="gen" data-gen="Kép TBD"></div><h3>Ráncok a száj körül</h3></article>
+    <article class="arch"><div class="gen" data-gen="Kép TBD"></div><h3>Pigmentáció</h3></article>
+    <article class="arch"><div class="gen" data-gen="Kép TBD"></div><h3>Száraz bőr</h3></article>
+    <article class="arch"><div class="gen" data-gen="Kép TBD"></div><h3>Fakó bőr</h3></article>
+    <article class="arch"><div class="gen" data-gen="Kép TBD"></div><h3>Megereszkedés, ptosis</h3></article>
+  </div>
+</section>
+
+<!-- TZ 8 -->
+<section class="sec innov sand" id="technologia">
+  <div class="wrap">
+    <h2 class="h2 rv">INNOVÁCIÓK A FIATALSÁG ÉRDEKÉBEN</h2>
+    <div class="innov-grid">
+      <div class="innov-photos rv">
+        <img src="assets/photos/DSC09981.jpg" alt="Noviolan krém és doboz" loading="lazy">
+        <img src="assets/photos/DSC09968.jpg" alt="Noviolan doboz és tégely" loading="lazy">
+      </div>
+      <div class="text rv">
+        <p>A Noviolan formula egy adaptív hatóanyag-bejuttatási rendszeren alapul, amelyet a bőröd változó igényeire szabva fejlesztettek ki. Az intuitív bőrápoláshoz, amelyet te magad indítasz el.</p>
+        <p>Ahelyett, hogy egyetlen fő összetevőre támaszkodnánk, ez lehetővé teszi számunkra, hogy az egyes termékek rendeltetéséhez optimalizált összetevő-kombinációkból állítsuk össze a készítményeket.</p>
+        <!-- TZ: „Dolgaldo-termékből“ – aus einem anderen Angebot kopiert, durch Noviolan ersetzt -->
+        <p>Ennek eredményeként a bőröd egyetlen Noviolan-termékből is lényegesen többet kap. Több hidratálást, több táplálást, erősebb antioxidáns hatást, a lipidréteg jobb megerősítését, valamint nagyobb rugalmasságot.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TZ 9 -->
+<section class="sand">
+  <div class="wrap statement">
+    <h2 class="h2 rv">Mindezt <mark>könnyű, koncentrált</mark> formában, amely azonnal beszívódik a bőrbe, anélkül, hogy zsíros vagy ragadós érzetet hagyna maga után.</h2>
+    <div class="gen smear rv" data-gen="Kép TBD · krémkenet"></div>
+  </div>
+</section>
+
+<!-- TZ 10: A természetes összetevők szinergiája (wie bryhel.com „Discover our range of products“) -->
+<section class="range sand" id="osszetetel">
+  <p class="range-kicker rv">A természetes összetevők szinergiája</p>
+  <div class="range-stage" aria-roledescription="carousel" aria-label="Összetevők">
+    <button class="circ prev" type="button" aria-label="Előző összetevő"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+    <div class="range-items">
+      <div class="r-item"><div class="gen" data-gen="Kép TBD"></div><h3>Csiga-kivonat</h3></div>
+      <div class="r-item"><div class="gen" data-gen="Kép TBD"></div><h3>Firenzei írisz</h3></div>
+      <div class="r-item"><div class="gen" data-gen="Kép TBD"></div><h3>Hamamelis</h3></div>
+      <div class="r-item"><div class="gen" data-gen="Kép TBD"></div><h3>Aloe</h3></div>
+      <div class="r-item"><div class="gen" data-gen="Kép TBD"></div><h3>Pantenol</h3></div>
+      <div class="r-item"><div class="gen" data-gen="Kép TBD"></div><h3>Cink</h3></div>
+      <div class="r-item"><div class="gen" data-gen="Kép TBD"></div><h3>Allantoin</h3></div>
+    </div>
+    <button class="circ next" type="button" aria-label="Következő összetevő"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </div>
+</section>
+
+<!-- TZ 11: Funktion der Komponenten (wie bryhel.com „Who we are“). Überschrift im TZ nicht vorgegeben → Menüpunkt „Összetétel“ -->
+<section class="who" id="hatoanyagok">
+  <h2 class="who-title rv">Összetétel</h2>
+  <div class="who-grid">
+    <div class="who-col" data-speed="-.06">
+      <article class="card outline"><h3><i></i>Csiga-mucin</h3><p>A hialuronsav és a glikozaminoglikánok tartalmának köszönhetően a mucin megőrzi a nedvességet a sejtek belsejében. A váladékban található bioaktív peptidek, az allantoin és a növekedési faktorok serkentik a fibroblasztok működését, elősegítve a saját kollagén szintézisét és a bőr feszességének növelését.</p></article>
+      <article class="card cream tl"><h3><i></i>Aloe</h3><p>Az aloe vera segít csökkenteni a finom ráncok láthatóságát és fenntartani a bőr rugalmasságát az intenzív hidratálás, az antioxidáns védelem és a fibroblasztok stimulálása révén, de inkább kiegészítő ápolóként hat. A gél 98,5–99%-ban vízből és poliszacharidokból áll, amelyek megkötik a nedvességet.</p></article>
+      <article class="card outline"><h3><i></i>Allantoin</h3><p>Hidratálja és gyengéden hámlasztja a szaruréteget, így simábbá teszi a bőrt, és láthatóan csökkenti a kiszáradás miatt kialakuló apró ráncokat. Gyorsítja a felhám regenerálódását.</p></article>
+    </div>
+    <div class="who-col" data-speed=".04">
+      <article class="card cream bl"><h3><i></i>Firenzei írisz</h3><p>Hatékony növényi öregedésgátló összetevő, amelynek hatása az izoflavonok magas koncentrációján alapul. Különösen jól alkalmas az érett bőrre (beleértve a menopauza időszakát is), mivel kompenzálja az ösztrogéntermelés korral járó csökkenését, erősíti a bőr mély rétegeit és csökkenti a ráncok mélységét.</p></article>
+      <article class="card outline"><h3><i></i>Panthenol</h3><p>Megtartja a nedvességet a bőrben, és csökkenti a transzepidermális vízveszteséget (TEWL), ennek köszönhetően a kiszáradás miatt kialakuló apró ráncok kevésbé látszanak. Bőrpuhító hatóanyagként működik.</p></article>
+    </div>
+    <div class="who-col" data-speed="-.1">
+      <article class="card cream tl"><h3><i></i>Hamamelis</h3><p>A benne található flavonoidok és tanninok segítenek semlegesíteni a szabad gyököket, és láthatóan kevésbé észrevehetővé teszik a pórusokat. A hamamelis kiválóan megnyugtatja a bőrt, kellemes érzést és különleges puhaságot kölcsönöz neki.</p></article>
+      <article class="card outline"><h3><i></i>Cink</h3><p>Semlegesíti a szabad gyököket, amelyek károsítják a sejteket és felgyorsítják az öregedést. Részt vesz a fehérjék szintézisében, a szövetek regenerálódásában és a bőr védőrétegének megerősítésében.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- TZ 12: Video-Screen (wie bryhel.com „A year from now you will wish you had started today“) -->
+<section class="wish">
+  <div class="wish-sticky">
+    <h2 class="wish-top">Változtassa meg bőrét<br>egyetlen termék segítségével</h2>
+    <div class="wish-media"><div class="gen" data-gen="Videó TBD · krém keverése"></div></div>
+    <h2 class="wish-bot">Kezdje el a tanfolyamot még ma</h2>
+  </div>
+</section>
+
+<!-- TZ 13: Bewertungen (wie bryhel.com „Concept &amp; Design“). Fotos: Kundenordner „User photo“. Texte nur echte Bewertungen (UWG) → TBD -->
+<section class="reviews sand" id="velemenyek">
+  <h2 class="h2 rv">Rólunk beszélnek</h2>
+  <div class="rev-grid">
+    <div class="rev-photo rv">
+      <img src="assets/users/user-1.jpg" alt="Vásárlói fotó: Noviolan krém" loading="lazy">
+      <img src="assets/users/user-2.jpg" alt="Vásárlói fotó: Noviolan krém" loading="lazy">
+      <img src="assets/users/user-3.jpg" alt="Vásárlói fotó: Noviolan krém" loading="lazy">
+      <img src="assets/users/user-4.jpg" alt="Vásárlói fotó: Noviolan krém" loading="lazy">
+    </div>
+    <div class="rev-side rv">
+      <div class="rev-nav"><button class="circ sm prev" type="button" aria-label="Előző vélemény"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><span class="rev-line"><span></span></span><button class="circ sm next" type="button" aria-label="Következő vélemény"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+      <div class="rev-texts" aria-live="polite">
+        <blockquote><p><span class="tbd">Vélemény szövege TBD</span></p><cite><span class="tbd">Név · város TBD</span></cite></blockquote>
+        <blockquote><p><span class="tbd">Vélemény szövege TBD</span></p><cite><span class="tbd">Név · város TBD</span></cite></blockquote>
+        <blockquote><p><span class="tbd">Vélemény szövege TBD</span></p><cite><span class="tbd">Név · város TBD</span></cite></blockquote>
+        <blockquote><p><span class="tbd">Vélemény szövege TBD</span></p><cite><span class="tbd">Név · város TBD</span></cite></blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<button class="replay" type="button" title="Intro újra" aria-label="Intro újra">↻</button>
+<div class="cursor" aria-hidden="true"></div>
+<div class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  const root = document.documentElement;
+  const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+  $('.replay').addEventListener('click', () => { const u = new URL(location); u.searchParams.delete('intro'); location.href = u; });
+
+  /* Bestellformular (Prototyp) */
+  const toast = $('.toast'); let tt;
+  function say(t) { toast.textContent = t; toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('show'), 2800); }
+  $('#rendeles').addEventListener('submit', e => {
+    e.preventDefault(); const f = e.target;
+    if (!f.nev.value.trim() || f.tel.value.replace(/\D/g, '').length < 8) { say('Kérjük, adja meg nevét és telefonszámát.'); (f.nev.value.trim() ? f.tel : f.nev).focus(); return; }
+    say('Prototípus: a rendelés küldése később kerül bekötésre.');
+  });
+
+  /* Headline in Zeichen zerlegen */
+  let ci = 0;
+  function split(el) {
+    [...el.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(tok => {
+          if (!tok) return;
+          if (/^\s+$/.test(tok)) { frag.appendChild(document.createTextNode(' ')); return; }
+          const w = document.createElement('span'); w.className = 'w';
+          [...tok].forEach(ch => { const c = document.createElement('span'); c.className = 'c'; c.textContent = ch; c.style.transitionDelay = (ci++ * 28) + 'ms'; w.appendChild(c); });
+          frag.appendChild(w);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1) { if (n.tagName === 'MARK') n.style.transitionDelay = (ci * 28) + 'ms'; split(n); }
+    });
+  }
+  $$('.split').forEach(h => { h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim()); split(h); [...h.children].forEach(c => c.setAttribute('aria-hidden', 'true')); });
+
+  /* ---- Stadien: vertikal scrollen → Reihe seitwärts, Ziffer rollt, Ring füllt sich ---- */
+  const proc = $('.process'), track = $('.track', proc), stages = $$('.stage', proc);
+  const digits = $$('.digits span', proc), prog = $('.counter .prog', proc);
+  const C = 2 * Math.PI * 48; prog.style.strokeDasharray = C;
+  let dist = 0;
+  function sizeProcess() {
+    const last = stages[stages.length - 1];
+    dist = Math.max(0, last.offsetLeft - stages[0].offsetLeft);   /* Ende: letzte Karte am linken Rand */
+    proc.style.height = (innerHeight + dist * 1.15) + 'px';
+  }
+  function onProcess() {
+    const r = proc.getBoundingClientRect();
+    const p = clamp(-r.top / (proc.offsetHeight - innerHeight || 1), 0, 1);
+    track.style.transform = `translateX(${-p * dist}px)`;
+    const idx = Math.round(p * (stages.length - 1));
+    digits.forEach(d => d.style.transform = `translateY(${-idx * 100}%)`);
+    prog.style.strokeDashoffset = C * (1 - Math.max(.04, p));
+    stages.forEach((s, k) => s.classList.toggle('on', k <= idx));
+  }
+
+  /* ---- Bögen: Reihe läuft beim Scrollen seitwärts ---- */
+  const rows = $$('.arches-row');
+  function onArches() {
+    rows.forEach(row => {
+      const sec = row.parentElement, r = sec.getBoundingClientRect();
+      const over = Math.max(0, row.scrollWidth - innerWidth + innerWidth * .04);
+      const p = clamp((innerHeight * .35 - r.top) / (r.height * .9), 0, 1);
+      row.style.transform = `translateX(${-p * over}px)`;
+    });
+  }
+
+
+  /* ---- TZ 10: Karussell (links/rechts gekippt, aktive Beschriftung als Platte) ---- */
+  const rItems = $$('.r-item'); let rIdx = 1;
+  function rGo(i) {
+    const n = rItems.length; rIdx = (i + n) % n;
+    const step = innerWidth > 860 ? innerWidth * .33 : innerWidth * .8;
+    rItems.forEach((it, k) => {
+      let o = k - rIdx; if (o > n / 2) o -= n; if (o < -n / 2) o += n;
+      it.style.transform = `translateX(${o * step}px)`;
+      it.classList.toggle('on', o === 0); it.classList.toggle('l', o === -1); it.classList.toggle('r', o === 1); it.classList.toggle('off', Math.abs(o) > 1);
+      it.setAttribute('aria-hidden', o !== 0);
+    });
+  }
+  $('.range .prev').addEventListener('click', () => rGo(rIdx - 1));
+  $('.range .next').addEventListener('click', () => rGo(rIdx + 1));
+  addEventListener('resize', () => rGo(rIdx)); rGo(rIdx);
+
+  /* ---- TZ 13: Bewertungen ---- */
+  const revImgs = $$('.rev-photo img'), revTxt = $$('.rev-texts blockquote'), revBar = $('.rev-line span'); let vIdx = 0;
+  function vGo(i) {
+    const n = revImgs.length; vIdx = (i + n) % n;
+    revImgs.forEach((im, k) => im.classList.toggle('on', k === vIdx));
+    revTxt.forEach((t, k) => t.classList.toggle('on', k === vIdx));
+    revBar.style.width = ((vIdx + 1) / n * 100) + '%';
+  }
+  $('.reviews .prev').addEventListener('click', () => vGo(vIdx - 1));
+  $('.reviews .next').addEventListener('click', () => vGo(vIdx + 1));
+  vGo(0);
+
+  /* ---- TZ 11 Parallax-Spalten + TZ 12 wachsendes Video ---- */
+  const cols = $$('.who-col'), who = $('.who'), wish = $('.wish'), wishMedia = $('.wish-media');
+  function onExtra() {
+    if (innerWidth > 860) {
+      const r = who.getBoundingClientRect();
+      cols.forEach(c => c.style.transform = `translateY(${(r.top - innerHeight / 2) * parseFloat(c.dataset.speed) * -1}px)`);
+    }
+    const w = wish.getBoundingClientRect();
+    const p = clamp(-w.top / (wish.offsetHeight - innerHeight), 0, 1);
+    wishMedia.style.transform = `scale(${1 + p * .7})`;
+  }
+
+  let ticking = false;
+  function onScroll() { if (ticking) return; ticking = true; requestAnimationFrame(() => { onProcess(); onArches(); onExtra(); ticking = false; }); }
+  function onResize() { sizeProcess(); onProcess(); onArches(); onExtra(); }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onResize);
+  document.fonts && document.fonts.ready.then(onResize);
+  onResize();
+
+  /* ---- Cursor-Punkt ---- */
+  const cur = $('.cursor');
+  if (matchMedia('(hover: hover)').matches) {
+    let x = -100, y = -100, cx = x, cy = y;
+    addEventListener('mousemove', e => { x = e.clientX; y = e.clientY; cur.classList.add('show'); });
+    document.addEventListener('mouseleave', () => cur.classList.remove('show'));
+    (function loop() { cx += (x - cx) * .2; cy += (y - cy) * .2; cur.style.transform = `translate(${cx}px, ${cy}px)`; requestAnimationFrame(loop); })();
+  }
+
+  /* ---- Einblenden ---- */
+  function startReveal() {
+    const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    $$('.rv').forEach((el, i) => { if (!el.style.transitionDelay) el.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(el); });
+  }
+
+  /* ---- Intro ---- */
+  const intro = $('.intro');
+  if (!root.classList.contains('intro-on')) { startReveal(); return; }
+  const panel = $('.intro-panel'), bar = $('.bar');
+  function toBar() { panel.style.setProperty('--to-bar', (panel.offsetHeight - bar.offsetHeight) + 'px'); }
+  toBar(); addEventListener('resize', toBar);
+  const timers = [[150, 's1'], [750, 's2'], [1450, 's3'], [2550, 's4'], [3300, 's5']].map(([t, c]) => setTimeout(() => intro.classList.add(c), t));
+  let done = false;
+  function finish() {
+    if (done) return; done = true; timers.forEach(clearTimeout);
+    $$('.hero .rv').forEach((el, i) => el.style.transitionDelay = (900 + i * 140) + 'ms');
+    intro.classList.add('live'); root.classList.remove('intro-on'); startReveal(); onResize();
+    intro.style.transition = 'opacity .35s ease'; intro.style.opacity = '0';
+    setTimeout(() => intro.remove(), 400);
+  }
+  setTimeout(finish, 3700);
+  intro.addEventListener('click', finish);
+  addEventListener('keydown', e => { if (e.key === 'Escape') finish(); });
+})();
+</script>
+</body>
+</html>

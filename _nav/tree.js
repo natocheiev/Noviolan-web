@@ -14,5 +14,8 @@ window.NAV_TREE = [
   { branch: "Ресерч", children: [
     { title: "Дослідження", href: "research/research.html" },
     { title: "Bryhel: user flow", href: "research/bryhel-flow.html" }
+  ]},
+  { branch: "Лендінг", children: [
+    { title: "Прототип (3 версії)", href: "landing/index.html" }
   ]}
 ];

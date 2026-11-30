@@ -23,6 +23,7 @@
 | [research/research.md](./research/research.md) | **Зведення дослідження**: конкуренти, бенчмарк, патерн, гіпотези |
 | [research/research.html](./research/research.html) · [на Pages](https://natocheiev.github.io/Noviolan-web/research/research.html) | Зведення дослідження як сторінка з таблицями і скрінами |
 | [research/bryhel-flow.html](./research/bryhel-flow.html) · [на Pages](https://natocheiev.github.io/Noviolan-web/research/bryhel-flow.html) | Bryhel: покроковий user flow по сайту (57 скрінів, десктоп і мобільний) |
+| [landing/index.html](./landing/index.html) · [на Pages](https://natocheiev.github.io/Noviolan-web/landing/) | HTML-прототип лендінгу, 3 версії з перемикачем (`?v=1/2/3`); фото — `landing/assets/` |
 | [research/notes/03-competitors.md](./research/notes/03-competitors.md) | Конкуренти: ХАРД / СОФТ / АСПІРАЦІЙНІ + головний референс Bryhel |
 | [research/notes/04-matrix.md](./research/notes/04-matrix.md) | Матриця 5 конкурентів за 5 осями + патерни, відмінності, питання до PM |
 | [research/notes/05-benchmark.md](./research/notes/05-benchmark.md) | Бенчмарк виміру «Омолодження: чи видно одразу»: 8 критеріїв, 5 продуктів, механізми для MVP |
