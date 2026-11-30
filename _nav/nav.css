@@ -1,0 +1,96 @@
+/* Навігатор репо — нейтральний службовий стиль, не частина продукту. */
+:root {
+  --repo-nav-w: 240px;
+}
+
+html.has-repo-nav body {
+  margin-left: var(--repo-nav-w);
+}
+
+.repo-nav {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--repo-nav-w);
+  box-sizing: border-box;
+  overflow-y: auto;
+  padding: 16px 12px 24px;
+  background: #f6f6f6;
+  border-right: 1px solid #ddd;
+  font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #333;
+  z-index: 1000;
+}
+
+.repo-nav__title {
+  display: block;
+  margin: 0 0 12px;
+  padding: 0 8px;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #777;
+  text-decoration: none;
+}
+
+.repo-nav__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Вкладені сторінки (наприклад, стани екрана) — з відступом */
+.repo-nav__list .repo-nav__list {
+  padding-left: 12px;
+  margin-left: 8px;
+  border-left: 1px solid #ddd;
+}
+
+.repo-nav__branch {
+  margin-top: 12px;
+}
+
+.repo-nav__branch-label {
+  padding: 4px 8px;
+  font-weight: 600;
+  color: #555;
+}
+
+.repo-nav__link {
+  display: block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  color: #333;
+  text-decoration: none;
+}
+
+.repo-nav__link:hover {
+  background: #e9e9e9;
+}
+
+.repo-nav__link.is-current {
+  background: #333;
+  color: #fff;
+  font-weight: 600;
+}
+
+@media (prefers-color-scheme: dark) {
+  .repo-nav { background: #1e1e1e; border-color: #333; color: #ddd; }
+  .repo-nav__title { color: #888; }
+  .repo-nav__branch-label { color: #aaa; }
+  .repo-nav__link { color: #ddd; }
+  .repo-nav__link:hover { background: #2a2a2a; }
+  .repo-nav__link.is-current { background: #ddd; color: #111; }
+  .repo-nav__list .repo-nav__list { border-color: #333; }
+}
+
+/* Вузькі екрани: меню зверху, а не збоку */
+@media (max-width: 767px) {
+  html.has-repo-nav body { margin-left: 0; }
+  .repo-nav {
+    position: static;
+    width: auto;
+    border-right: 0;
+    border-bottom: 1px solid #ddd;
+  }
+}
