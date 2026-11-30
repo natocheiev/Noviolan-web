@@ -73,6 +73,7 @@
 - `_nav/` — навігатор (`tree.js` — дерево сторінок, `nav.js` — скрипт, `nav.css` — стилі)
 - `research/`, `research/screens/` — дослідження та скріншоти
 - `research/research.md` — зведення дослідження (кроки 03–06)
+- `research/bryhel-flow.html` — покроковий user flow по bryhel.com; скріни в `research/screens/bryhel-flow/`
 - `research/notes/` — нотатки досліджень (`03-competitors.md` — конкуренти, `04-matrix.md` — матриця, `05-benchmark.md` — бенчмарк, `06-patterns.md` — UX-патерни)
 - `.nojekyll` — потрібен, щоб GitHub Pages віддавав теки з `_` на початку (інакше зникне навігатор)
 - Інші теки наперед не створюються — кожна заводиться на тому кроці, коли вона знадобиться.

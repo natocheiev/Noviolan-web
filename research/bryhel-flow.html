@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bryhel — user flow по сайту</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="../_nav/nav.js" data-root="../"></script>
+<style>
+  :root { --ink:#1c1c1c; --ink-soft:#5b564a; --cream:#fffef2; --greige:#c5c2b8; --sand:#f6efe2; --peach:#ebc8b6; --copper:#b0623a; --line:rgba(28,28,28,.18);
+    --serif:"Cormorant Garamond",Georgia,serif; --sans:Inter,Helvetica,Arial,sans-serif; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; background:var(--sand); }
+  body { margin:0; color:var(--ink); background:var(--sand); font:400 15px/1.6 var(--sans); -webkit-font-smoothing:antialiased; font-variant-numeric:lining-nums; }
+  a { color:inherit; }
+  .bar { position:sticky; top:8px; z-index:50; margin:8px 8px 0; background:rgba(28,28,28,.95); color:var(--cream); border-radius:6px; display:flex; align-items:center; justify-content:space-between; gap:24px; padding:14px 32px; }
+  .bar .brand { font:600 20px/1 var(--sans); text-decoration:none; }
+  .bar nav { display:flex; gap:24px; align-items:center; }
+  .bar nav a { font-size:12.5px; letter-spacing:.02em; text-transform:uppercase; text-decoration:none; }
+  .bar .pill { border:1px solid var(--cream); border-radius:999px; padding:7px 18px; }
+  .wrap { max-width:1240px; margin:0 auto; padding:0 64px; }
+  .eyebrow { font:500 12px/1.3 var(--sans); letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft); margin:0; }
+  .display { font:500 clamp(44px,6vw,86px)/.98 var(--serif); letter-spacing:-.02em; margin:22px 0 0; }
+  .h2 { font:500 clamp(36px,4.2vw,58px)/1.02 var(--serif); margin:6px 0 6px; letter-spacing:-.015em; }
+  .mark { background:var(--ink); color:var(--cream); padding:0 .14em; border-radius:6px; box-decoration-break:clone; -webkit-box-decoration-break:clone; }
+  .lead { font-size:16px; color:#3d3a33; max-width:640px; margin:26px 0 0; }
+  .hero { background:var(--greige); margin-top:-70px; padding:150px 0 70px; }
+  .meta { display:flex; flex-wrap:wrap; gap:10px 28px; margin-top:28px; font-size:13px; color:#3d3a33; }
+  .meta b { font-weight:600; }
+  .flow { background:var(--greige); padding:0 0 80px; }
+  .chips { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
+  .chips a { display:inline-flex; align-items:center; gap:10px; text-decoration:none; background:var(--cream); border-radius:999px; padding:9px 18px 9px 9px; font-size:14px; font-weight:500; transition:background .2s; }
+  .chips a b { width:28px; height:28px; border-radius:50%; background:var(--ink); color:var(--cream); display:grid; place-items:center; font:500 15px/1 var(--serif); }
+  .chips a:hover { background:var(--ink); color:var(--cream); }
+  .chips a:hover b { background:var(--cream); color:var(--ink); }
+  .chips i { font-style:normal; color:var(--ink-soft); }
+  .step { padding:96px 0 40px; border-top:1px solid var(--line); scroll-margin-top:80px; }
+  .step:nth-of-type(even) { background:linear-gradient(180deg,var(--sand),#efe5d3); }
+  .step-head { display:flex; gap:28px; align-items:flex-start; }
+  .step-head .num { width:72px; height:72px; flex:none; border-radius:50%; border:1px solid var(--ink); display:grid; place-items:center; font:500 30px/1 var(--serif); margin-top:6px; }
+  .url { font-size:13px; color:var(--copper); text-decoration:none; border-bottom:1px solid rgba(176,98,58,.35); }
+  .notes { list-style:none; padding:0; margin:28px 0 0 100px; display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:10px 32px; }
+  .notes li { position:relative; padding-left:20px; font-size:14px; color:#3d3a33; }
+  .notes li::before { content:""; position:absolute; left:0; top:.6em; width:8px; height:8px; border-radius:50%; border:1px solid var(--ink); background:var(--cream); }
+  .strip { display:flex; gap:18px; overflow-x:auto; padding:36px 64px 30px; scroll-snap-type:x proximity; }
+  .strip::-webkit-scrollbar { height:8px; } .strip::-webkit-scrollbar-thumb { background:rgba(28,28,28,.25); border-radius:8px; }
+  .frame { flex:none; width:380px; padding:0; border:0; background:none; cursor:zoom-in; text-align:left; scroll-snap-align:start; font:inherit; color:inherit; }
+  .frame img { display:block; width:100%; aspect-ratio:16/10; object-fit:cover; object-position:top; border-radius:10px; background:#ddd; box-shadow:0 20px 40px -26px rgba(28,28,28,.55); transition:transform .3s; }
+  .frame.mob { width:200px; } .frame.mob img { aspect-ratio:390/844; border-radius:22px; }
+  .frame:hover img { transform:translateY(-5px); }
+  .frame span { display:block; margin-top:10px; font-size:12.5px; color:var(--ink-soft); }
+  .src-note { background:var(--ink); color:var(--cream); padding:56px 0; }
+  .src-note p { max-width:860px; font-size:14px; opacity:.85; }
+  .src-note h3 { font:500 40px/1 var(--serif); margin:0 0 16px; }
+  /* lightbox */
+  .lb { position:fixed; inset:0; z-index:2000; background:rgba(20,20,20,.94); display:none; flex-direction:column; align-items:center; justify-content:center; padding:24px 80px; }
+  .lb.open { display:flex; }
+  .lb img { max-width:100%; max-height:calc(100vh - 110px); border-radius:8px; box-shadow:0 30px 80px rgba(0,0,0,.5); }
+  .lb .cap { color:var(--cream); margin-top:16px; font-size:14px; }
+  .lb .cap small { opacity:.6; margin-left:10px; }
+  .lb button { position:absolute; background:var(--cream); color:var(--ink); border:0; width:52px; height:52px; border-radius:50%; font-size:22px; cursor:pointer; }
+  .lb .prev { left:16px; top:50%; } .lb .next { right:16px; top:50%; } .lb .close { right:16px; top:16px; }
+  @media (max-width:900px) { .wrap { padding:0 22px; } .strip { padding:28px 22px; } .notes { margin-left:0; } .frame { width:280px; } .lb { padding:16px; } .bar nav a:not(.pill) { display:none; } }
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="#top">NOVIOLAN · RESEARCH</a>
+  <nav><a href="#flow">Флоу</a><a href="#s01">Почати</a><a class="pill" href="research.html">Дослідження</a></nav>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow">Головний референс · покроковий перегляд</p>
+    <h1 class="display">Bryhel: <span class="mark">шлях користувача</span> по всьому сайту.</h1>
+    <p class="lead">Сім сторінок у тому порядку, в якому їх проходить відвідувач через верхнє меню, плюс мобільна версія. На кожному кроці — як потрапили на сторінку, що на ній є, і стрічка скрінів екран за екраном. Натисніть на скрін, щоб гортати стрілками ← →.</p>
+    <div class="meta"><span><b>57</b> скрінів</span><span><b>9</b> кроків</span><span>Десктоп 1440×900 · мобільний 390×844</span><span>Знято 2026-11-30, Playwright (Google Chrome)</span></div>
+  </div>
+</section>
+
+<section class="flow" id="flow">
+  <div class="wrap"><div class="chips"><a href="#s01"><b>01</b>Головна</a><i>→</i><a href="#s02"><b>02</b>Products</a><i>→</i><a href="#s03"><b>03</b>Services</a><i>→</i><a href="#s04"><b>04</b>About</a><i>→</i><a href="#s05"><b>05</b>Blog</a><i>→</i><a href="#s06"><b>06</b>Стаття блогу</a><i>→</i><a href="#s07"><b>07</b>Contact</a><i>→</i><a href="#s08"><b>08</b>Мобільна версія</a><i>→</i><a href="#s09"><b>09</b>Мобільне меню</a></div></div>
+</section>
+
+<section class="step" id="s01">
+  <div class="wrap">
+    <div class="step-head">
+      <span class="num">01</span>
+      <div>
+        <p class="eyebrow">Перший візит: вводимо адресу</p>
+        <h2 class="h2">Головна</h2>
+        <a class="url" href="https://bryhel.com/">bryhel.com/</a>
+      </div>
+    </div>
+    <ul class="notes"><li>Прелоадер на темному тлі і банер cookies (CookieYes), відхилили необовʼязкові</li><li>Перший екран: слова на темних плашках, кнопка «Start now» з круглою стрілкою</li><li>«As seen in» — смуга логотипів медіа</li><li>«A flexible manufacturer that fits your needs.» — колаж фото і текст</li><li>«A process that guarantees success» — 6 кроків, горизонтальний таймлайн із лічильником</li><li>«Our Products» — арочні картки на персиковому тлі, «View all»</li><li>Бігучий рядок «CONTACT US» і темний футер «Get in Touch»</li></ul>
+  </div>
+  <div class="strip"><button class="frame" data-i="0"><img loading="lazy" src="screens/bryhel-flow/01-home--first-visit.jpg" alt="Головна — Перший візит: прелоадер і банер cookies"><span>Перший візит: прелоадер і банер cookies</span></button><button class="frame" data-i="1"><img loading="lazy" src="screens/bryhel-flow/01-home--s01.jpg" alt="Головна — Екран 1 з 9"><span>Екран 1 з 9</span></button><button class="frame" data-i="2"><img loading="lazy" src="screens/bryhel-flow/01-home--s02.jpg" alt="Головна — Екран 2 з 9"><span>Екран 2 з 9</span></button><button class="frame" data-i="3"><img loading="lazy" src="screens/bryhel-flow/01-home--s03.jpg" alt="Головна — Екран 3 з 9"><span>Екран 3 з 9</span></button><button class="frame" data-i="4"><img loading="lazy" src="screens/bryhel-flow/01-home--s04.jpg" alt="Головна — Екран 4 з 9"><span>Екран 4 з 9</span></button><button class="frame" data-i="5"><img loading="lazy" src="screens/bryhel-flow/01-home--s05.jpg" alt="Головна — Екран 5 з 9"><span>Екран 5 з 9</span></button><button class="frame" data-i="6"><img loading="lazy" src="screens/bryhel-flow/01-home--s06.jpg" alt="Головна — Екран 6 з 9"><span>Екран 6 з 9</span></button><button class="frame" data-i="7"><img loading="lazy" src="screens/bryhel-flow/01-home--s07.jpg" alt="Головна — Екран 7 з 9"><span>Екран 7 з 9</span></button><button class="frame" data-i="8"><img loading="lazy" src="screens/bryhel-flow/01-home--s08.jpg" alt="Головна — Екран 8 з 9"><span>Екран 8 з 9</span></button><button class="frame" data-i="9"><img loading="lazy" src="screens/bryhel-flow/01-home--s09.jpg" alt="Головна — Екран 9 з 9"><span>Екран 9 з 9</span></button></div>
+</section>
+<section class="step" id="s02">
+  <div class="wrap">
+    <div class="step-head">
+      <span class="num">02</span>
+      <div>
+        <p class="eyebrow">Клік «PRODUCTS» у верхньому меню</p>
+        <h2 class="h2">Products</h2>
+        <a class="url" href="https://bryhel.com/products/">bryhel.com/products/</a>
+      </div>
+    </div>
+    <ul class="notes"><li>«Everything you need for your beauty brand made to the highest quality.»</li><li>Слайдер категорій (Spa Care · Make-up · Body Care…) — категорії не окремі сторінки, а слайди</li><li>«Need a custom formula?» — блок про власні формули</li><li>Темний блок «Do you have a custom formula idea…» з кнопкою «Share your Project With Us»</li><li>«A year from now you will wish you had started today» — емоційний CTA</li></ul>
+  </div>
+  <div class="strip"><button class="frame" data-i="10"><img loading="lazy" src="screens/bryhel-flow/02-products--nav-hover.jpg" alt="Products — Клік: курсор на пункті меню"><span>Клік: курсор на пункті меню</span></button><button class="frame" data-i="11"><img loading="lazy" src="screens/bryhel-flow/02-products--s01.jpg" alt="Products — Екран 1 з 8"><span>Екран 1 з 8</span></button><button class="frame" data-i="12"><img loading="lazy" src="screens/bryhel-flow/02-products--s02.jpg" alt="Products — Екран 2 з 8"><span>Екран 2 з 8</span></button><button class="frame" data-i="13"><img loading="lazy" src="screens/bryhel-flow/02-products--s03.jpg" alt="Products — Екран 3 з 8"><span>Екран 3 з 8</span></button><button class="frame" data-i="14"><img loading="lazy" src="screens/bryhel-flow/02-products--s04.jpg" alt="Products — Екран 4 з 8"><span>Екран 4 з 8</span></button><button class="frame" data-i="15"><img loading="lazy" src="screens/bryhel-flow/02-products--s05.jpg" alt="Products — Екран 5 з 8"><span>Екран 5 з 8</span></button><button class="frame" data-i="16"><img loading="lazy" src="screens/bryhel-flow/02-products--s06.jpg" alt="Products — Екран 6 з 8"><span>Екран 6 з 8</span></button><button class="frame" data-i="17"><img loading="lazy" src="screens/bryhel-flow/02-products--s07.jpg" alt="Products — Екран 7 з 8"><span>Екран 7 з 8</span></button><button class="frame" data-i="18"><img loading="lazy" src="screens/bryhel-flow/02-products--s08.jpg" alt="Products — Екран 8 з 8"><span>Екран 8 з 8</span></button></div>
+</section>
+<section class="step" id="s03">
+  <div class="wrap">
+    <div class="step-head">
+      <span class="num">03</span>
+      <div>
+        <p class="eyebrow">Клік «SERVICES» у меню</p>
+        <h2 class="h2">Services</h2>
+        <a class="url" href="https://bryhel.com/services/">bryhel.com/services/</a>
+      </div>
+    </div>
+    <ul class="notes"><li>«From formulation to production of your cosmetic products, we’ve got you covered.»</li><li>«Concept &amp; Design» — слайдер послуг зі стрілками</li><li>Темний блок «Need a little push for your brand? Our marketing team»</li><li>«Make your manufacturing process easy» — 4 нумеровані кроки (Select a formula → … → Final Product Validation)</li></ul>
+  </div>
+  <div class="strip"><button class="frame" data-i="19"><img loading="lazy" src="screens/bryhel-flow/03-services--nav-hover.jpg" alt="Services — Клік: курсор на пункті меню"><span>Клік: курсор на пункті меню</span></button><button class="frame" data-i="20"><img loading="lazy" src="screens/bryhel-flow/03-services--s01.jpg" alt="Services — Екран 1 з 6"><span>Екран 1 з 6</span></button><button class="frame" data-i="21"><img loading="lazy" src="screens/bryhel-flow/03-services--s02.jpg" alt="Services — Екран 2 з 6"><span>Екран 2 з 6</span></button><button class="frame" data-i="22"><img loading="lazy" src="screens/bryhel-flow/03-services--s03.jpg" alt="Services — Екран 3 з 6"><span>Екран 3 з 6</span></button><button class="frame" data-i="23"><img loading="lazy" src="screens/bryhel-flow/03-services--s04.jpg" alt="Services — Екран 4 з 6"><span>Екран 4 з 6</span></button><button class="frame" data-i="24"><img loading="lazy" src="screens/bryhel-flow/03-services--s05.jpg" alt="Services — Екран 5 з 6"><span>Екран 5 з 6</span></button><button class="frame" data-i="25"><img loading="lazy" src="screens/bryhel-flow/03-services--s06.jpg" alt="Services — Екран 6 з 6"><span>Екран 6 з 6</span></button></div>
+</section>
+<section class="step" id="s04">
+  <div class="wrap">
+    <div class="step-head">
+      <span class="num">04</span>
+      <div>
+        <p class="eyebrow">Клік «ABOUT» у меню</p>
+        <h2 class="h2">About</h2>
+        <a class="url" href="https://bryhel.com/about/">bryhel.com/about/</a>
+      </div>
+    </div>
+    <ul class="notes"><li>«Revolutionizing conventions: Our Journey as Partners to Ambitious Brands»</li><li>«Meet the founder» — фото і історія</li><li>Темний блок «Who we are» — картки Skilled Team, Competitive Advantage, New Way of Manufacturing</li><li>«Our beauty awards speak for our quality» і «Some places where you can find our products» (логотипи ритейлерів)</li><li>Анонс блогу перед футером</li></ul>
+  </div>
+  <div class="strip"><button class="frame" data-i="26"><img loading="lazy" src="screens/bryhel-flow/04-about--nav-hover.jpg" alt="About — Клік: курсор на пункті меню"><span>Клік: курсор на пункті меню</span></button><button class="frame" data-i="27"><img loading="lazy" src="screens/bryhel-flow/04-about--s01.jpg" alt="About — Екран 1 з 8"><span>Екран 1 з 8</span></button><button class="frame" data-i="28"><img loading="lazy" src="screens/bryhel-flow/04-about--s02.jpg" alt="About — Екран 2 з 8"><span>Екран 2 з 8</span></button><button class="frame" data-i="29"><img loading="lazy" src="screens/bryhel-flow/04-about--s03.jpg" alt="About — Екран 3 з 8"><span>Екран 3 з 8</span></button><button class="frame" data-i="30"><img loading="lazy" src="screens/bryhel-flow/04-about--s04.jpg" alt="About — Екран 4 з 8"><span>Екран 4 з 8</span></button><button class="frame" data-i="31"><img loading="lazy" src="screens/bryhel-flow/04-about--s05.jpg" alt="About — Екран 5 з 8"><span>Екран 5 з 8</span></button><button class="frame" data-i="32"><img loading="lazy" src="screens/bryhel-flow/04-about--s06.jpg" alt="About — Екран 6 з 8"><span>Екран 6 з 8</span></button><button class="frame" data-i="33"><img loading="lazy" src="screens/bryhel-flow/04-about--s07.jpg" alt="About — Екран 7 з 8"><span>Екран 7 з 8</span></button><button class="frame" data-i="34"><img loading="lazy" src="screens/bryhel-flow/04-about--s08.jpg" alt="About — Екран 8 з 8"><span>Екран 8 з 8</span></button></div>
+</section>
+<section class="step" id="s05">
+  <div class="wrap">
+    <div class="step-head">
+      <span class="num">05</span>
+      <div>
+        <p class="eyebrow">Клік «BLOG» у меню</p>
+        <h2 class="h2">Blog</h2>
+        <a class="url" href="https://bryhel.com/blog/">bryhel.com/blog/</a>
+      </div>
+    </div>
+    <ul class="notes"><li>«Blog news and updates» — головна стаття з великим фото</li><li>Сітка статей із датами (JUL–AUG 2026, JAN 2023)</li></ul>
+  </div>
+  <div class="strip"><button class="frame" data-i="35"><img loading="lazy" src="screens/bryhel-flow/05-blog--nav-hover.jpg" alt="Blog — Клік: курсор на пункті меню"><span>Клік: курсор на пункті меню</span></button><button class="frame" data-i="36"><img loading="lazy" src="screens/bryhel-flow/05-blog--s01.jpg" alt="Blog — Екран 1 з 4"><span>Екран 1 з 4</span></button><button class="frame" data-i="37"><img loading="lazy" src="screens/bryhel-flow/05-blog--s02.jpg" alt="Blog — Екран 2 з 4"><span>Екран 2 з 4</span></button><button class="frame" data-i="38"><img loading="lazy" src="screens/bryhel-flow/05-blog--s03.jpg" alt="Blog — Екран 3 з 4"><span>Екран 3 з 4</span></button><button class="frame" data-i="39"><img loading="lazy" src="screens/bryhel-flow/05-blog--s04.jpg" alt="Blog — Екран 4 з 4"><span>Екран 4 з 4</span></button></div>
+</section>
+<section class="step" id="s06">
+  <div class="wrap">
+    <div class="step-head">
+      <span class="num">06</span>
+      <div>
+        <p class="eyebrow">Клік на першу статтю в блозі</p>
+        <h2 class="h2">Стаття блогу</h2>
+        <a class="url" href="https://bryhel.com/us-vs-overseas-cosmetics-manufacturing/">bryhel.com/us-vs-overseas-cosmetics-manufacturing/</a>
+      </div>
+    </div>
+    <ul class="notes"><li>Заголовок і фото, далі довгий текст із підзаголовками</li><li>Внутрішні посилання на інші статті, FAQ наприкінці</li><li>Той самий футер «Get in Touch»</li></ul>
+  </div>
+  <div class="strip"><button class="frame" data-i="40"><img loading="lazy" src="screens/bryhel-flow/06-blog-post--s01.jpg" alt="Стаття блогу — Екран 1 з 7"><span>Екран 1 з 7</span></button><button class="frame" data-i="41"><img loading="lazy" src="screens/bryhel-flow/06-blog-post--s02.jpg" alt="Стаття блогу — Екран 2 з 7"><span>Екран 2 з 7</span></button><button class="frame" data-i="42"><img loading="lazy" src="screens/bryhel-flow/06-blog-post--s03.jpg" alt="Стаття блогу — Екран 3 з 7"><span>Екран 3 з 7</span></button><button class="frame" data-i="43"><img loading="lazy" src="screens/bryhel-flow/06-blog-post--s04.jpg" alt="Стаття блогу — Екран 4 з 7"><span>Екран 4 з 7</span></button><button class="frame" data-i="44"><img loading="lazy" src="screens/bryhel-flow/06-blog-post--s05.jpg" alt="Стаття блогу — Екран 5 з 7"><span>Екран 5 з 7</span></button><button class="frame" data-i="45"><img loading="lazy" src="screens/bryhel-flow/06-blog-post--s06.jpg" alt="Стаття блогу — Екран 6 з 7"><span>Екран 6 з 7</span></button><button class="frame" data-i="46"><img loading="lazy" src="screens/bryhel-flow/06-blog-post--s07.jpg" alt="Стаття блогу — Екран 7 з 7"><span>Екран 7 з 7</span></button></div>
+</section>
+<section class="step" id="s07">
+  <div class="wrap">
+    <div class="step-head">
+      <span class="num">07</span>
+      <div>
+        <p class="eyebrow">Клік «CONTACT» (кнопка-овал у меню)</p>
+        <h2 class="h2">Contact</h2>
+        <a class="url" href="https://bryhel.com/contact/">bryhel.com/contact/</a>
+      </div>
+    </div>
+    <ul class="notes"><li>«Get In Touch» — форма: ім’я, email, компанія, телефон</li><li>«What are you looking for» — радіокнопки</li><li>«Let’s talk.» — обсяг, де продаватимете, бажане місце виробництва</li><li>Поле повідомлення і «Submit». Форму не заповнювали і не надсилали</li></ul>
+  </div>
+  <div class="strip"><button class="frame" data-i="47"><img loading="lazy" src="screens/bryhel-flow/07-contact--nav-hover.jpg" alt="Contact — Клік: курсор на пункті меню"><span>Клік: курсор на пункті меню</span></button><button class="frame" data-i="48"><img loading="lazy" src="screens/bryhel-flow/07-contact--s01.jpg" alt="Contact — Екран 1 з 4"><span>Екран 1 з 4</span></button><button class="frame" data-i="49"><img loading="lazy" src="screens/bryhel-flow/07-contact--s02.jpg" alt="Contact — Екран 2 з 4"><span>Екран 2 з 4</span></button><button class="frame" data-i="50"><img loading="lazy" src="screens/bryhel-flow/07-contact--s03.jpg" alt="Contact — Екран 3 з 4"><span>Екран 3 з 4</span></button><button class="frame" data-i="51"><img loading="lazy" src="screens/bryhel-flow/07-contact--s04.jpg" alt="Contact — Екран 4 з 4"><span>Екран 4 з 4</span></button></div>
+</section>
+<section class="step" id="s08">
+  <div class="wrap">
+    <div class="step-head">
+      <span class="num">08</span>
+      <div>
+        <p class="eyebrow">Той самий сайт на телефоні 390×844</p>
+        <h2 class="h2">Мобільна версія</h2>
+        <a class="url" href="https://bryhel.com/">bryhel.com/</a>
+      </div>
+    </div>
+    <ul class="notes"><li>Плаваюча темна панель із логотипом і «бургером»</li><li>Заголовок із плашками на всю ширину, кнопка «Start now» як темна «таблетка»</li><li>Продуктове фото переїжджає під текст</li></ul>
+  </div>
+  <div class="strip"><button class="frame mob" data-i="52"><img loading="lazy" src="screens/bryhel-flow/08-mobile-home--s01.jpg" alt="Мобільна версія — Екран 1 з 4"><span>Екран 1 з 4</span></button><button class="frame mob" data-i="53"><img loading="lazy" src="screens/bryhel-flow/08-mobile-home--s02.jpg" alt="Мобільна версія — Екран 2 з 4"><span>Екран 2 з 4</span></button><button class="frame mob" data-i="54"><img loading="lazy" src="screens/bryhel-flow/08-mobile-home--s03.jpg" alt="Мобільна версія — Екран 3 з 4"><span>Екран 3 з 4</span></button><button class="frame mob" data-i="55"><img loading="lazy" src="screens/bryhel-flow/08-mobile-home--s04.jpg" alt="Мобільна версія — Екран 4 з 4"><span>Екран 4 з 4</span></button></div>
+</section>
+<section class="step" id="s09">
+  <div class="wrap">
+    <div class="step-head">
+      <span class="num">09</span>
+      <div>
+        <p class="eyebrow">Тап на «бургер»</p>
+        <h2 class="h2">Мобільне меню</h2>
+        <a class="url" href="https://bryhel.com/">bryhel.com/</a>
+      </div>
+    </div>
+    <ul class="notes"><li>Темна картка поверх сторінки, пункти по центру великими літерами</li><li>«CONTACT» — окремий овал, фон розмитий</li></ul>
+  </div>
+  <div class="strip"><button class="frame mob" data-i="56"><img loading="lazy" src="screens/bryhel-flow/09-mobile-menu.jpg" alt="Мобільне меню — Меню відкрите"><span>Меню відкрите</span></button></div>
+</section>
+
+<section class="src-note">
+  <div class="wrap">
+    <h3>Звідки скріни</h3>
+    <p>🌐 Усі скріни зроблено з публічних сторінок <a href="https://bryhel.com/">bryhel.com</a> 2026-11-30 через Playwright із встановленим Google Chrome. Вбудований Chromium сайт блокує (помилка 502). Банер cookies відхилено, тобто дозволено лише необхідні cookies. Контактну форму не заповнювали і не надсилали, у закриті логіном розділи не заходили. 👤 Даних із власного акаунта тут немає. Файли лежать у <code>research/screens/bryhel-flow/</code>. Bryhel — головний референс із кроку 03, див. <a href="research.html">Дослідження</a>.</p>
+  </div>
+</section>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Перегляд скріна">
+  <button class="close" aria-label="Закрити">✕</button>
+  <button class="prev" aria-label="Попередній">←</button>
+  <img alt="">
+  <div class="cap"></div>
+  <button class="next" aria-label="Наступний">→</button>
+</div>
+
+<script>
+  const FRAMES = [{"src": "screens/bryhel-flow/01-home--first-visit.jpg", "cap": "01 · Головна — Перший візит: прелоадер і банер cookies"}, {"src": "screens/bryhel-flow/01-home--s01.jpg", "cap": "01 · Головна — Екран 1 з 9"}, {"src": "screens/bryhel-flow/01-home--s02.jpg", "cap": "01 · Головна — Екран 2 з 9"}, {"src": "screens/bryhel-flow/01-home--s03.jpg", "cap": "01 · Головна — Екран 3 з 9"}, {"src": "screens/bryhel-flow/01-home--s04.jpg", "cap": "01 · Головна — Екран 4 з 9"}, {"src": "screens/bryhel-flow/01-home--s05.jpg", "cap": "01 · Головна — Екран 5 з 9"}, {"src": "screens/bryhel-flow/01-home--s06.jpg", "cap": "01 · Головна — Екран 6 з 9"}, {"src": "screens/bryhel-flow/01-home--s07.jpg", "cap": "01 · Головна — Екран 7 з 9"}, {"src": "screens/bryhel-flow/01-home--s08.jpg", "cap": "01 · Головна — Екран 8 з 9"}, {"src": "screens/bryhel-flow/01-home--s09.jpg", "cap": "01 · Головна — Екран 9 з 9"}, {"src": "screens/bryhel-flow/02-products--nav-hover.jpg", "cap": "02 · Products — Клік: курсор на пункті меню"}, {"src": "screens/bryhel-flow/02-products--s01.jpg", "cap": "02 · Products — Екран 1 з 8"}, {"src": "screens/bryhel-flow/02-products--s02.jpg", "cap": "02 · Products — Екран 2 з 8"}, {"src": "screens/bryhel-flow/02-products--s03.jpg", "cap": "02 · Products — Екран 3 з 8"}, {"src": "screens/bryhel-flow/02-products--s04.jpg", "cap": "02 · Products — Екран 4 з 8"}, {"src": "screens/bryhel-flow/02-products--s05.jpg", "cap": "02 · Products — Екран 5 з 8"}, {"src": "screens/bryhel-flow/02-products--s06.jpg", "cap": "02 · Products — Екран 6 з 8"}, {"src": "screens/bryhel-flow/02-products--s07.jpg", "cap": "02 · Products — Екран 7 з 8"}, {"src": "screens/bryhel-flow/02-products--s08.jpg", "cap": "02 · Products — Екран 8 з 8"}, {"src": "screens/bryhel-flow/03-services--nav-hover.jpg", "cap": "03 · Services — Клік: курсор на пункті меню"}, {"src": "screens/bryhel-flow/03-services--s01.jpg", "cap": "03 · Services — Екран 1 з 6"}, {"src": "screens/bryhel-flow/03-services--s02.jpg", "cap": "03 · Services — Екран 2 з 6"}, {"src": "screens/bryhel-flow/03-services--s03.jpg", "cap": "03 · Services — Екран 3 з 6"}, {"src": "screens/bryhel-flow/03-services--s04.jpg", "cap": "03 · Services — Екран 4 з 6"}, {"src": "screens/bryhel-flow/03-services--s05.jpg", "cap": "03 · Services — Екран 5 з 6"}, {"src": "screens/bryhel-flow/03-services--s06.jpg", "cap": "03 · Services — Екран 6 з 6"}, {"src": "screens/bryhel-flow/04-about--nav-hover.jpg", "cap": "04 · About — Клік: курсор на пункті меню"}, {"src": "screens/bryhel-flow/04-about--s01.jpg", "cap": "04 · About — Екран 1 з 8"}, {"src": "screens/bryhel-flow/04-about--s02.jpg", "cap": "04 · About — Екран 2 з 8"}, {"src": "screens/bryhel-flow/04-about--s03.jpg", "cap": "04 · About — Екран 3 з 8"}, {"src": "screens/bryhel-flow/04-about--s04.jpg", "cap": "04 · About — Екран 4 з 8"}, {"src": "screens/bryhel-flow/04-about--s05.jpg", "cap": "04 · About — Екран 5 з 8"}, {"src": "screens/bryhel-flow/04-about--s06.jpg", "cap": "04 · About — Екран 6 з 8"}, {"src": "screens/bryhel-flow/04-about--s07.jpg", "cap": "04 · About — Екран 7 з 8"}, {"src": "screens/bryhel-flow/04-about--s08.jpg", "cap": "04 · About — Екран 8 з 8"}, {"src": "screens/bryhel-flow/05-blog--nav-hover.jpg", "cap": "05 · Blog — Клік: курсор на пункті меню"}, {"src": "screens/bryhel-flow/05-blog--s01.jpg", "cap": "05 · Blog — Екран 1 з 4"}, {"src": "screens/bryhel-flow/05-blog--s02.jpg", "cap": "05 · Blog — Екран 2 з 4"}, {"src": "screens/bryhel-flow/05-blog--s03.jpg", "cap": "05 · Blog — Екран 3 з 4"}, {"src": "screens/bryhel-flow/05-blog--s04.jpg", "cap": "05 · Blog — Екран 4 з 4"}, {"src": "screens/bryhel-flow/06-blog-post--s01.jpg", "cap": "06 · Стаття блогу — Екран 1 з 7"}, {"src": "screens/bryhel-flow/06-blog-post--s02.jpg", "cap": "06 · Стаття блогу — Екран 2 з 7"}, {"src": "screens/bryhel-flow/06-blog-post--s03.jpg", "cap": "06 · Стаття блогу — Екран 3 з 7"}, {"src": "screens/bryhel-flow/06-blog-post--s04.jpg", "cap": "06 · Стаття блогу — Екран 4 з 7"}, {"src": "screens/bryhel-flow/06-blog-post--s05.jpg", "cap": "06 · Стаття блогу — Екран 5 з 7"}, {"src": "screens/bryhel-flow/06-blog-post--s06.jpg", "cap": "06 · Стаття блогу — Екран 6 з 7"}, {"src": "screens/bryhel-flow/06-blog-post--s07.jpg", "cap": "06 · Стаття блогу — Екран 7 з 7"}, {"src": "screens/bryhel-flow/07-contact--nav-hover.jpg", "cap": "07 · Contact — Клік: курсор на пункті меню"}, {"src": "screens/bryhel-flow/07-contact--s01.jpg", "cap": "07 · Contact — Екран 1 з 4"}, {"src": "screens/bryhel-flow/07-contact--s02.jpg", "cap": "07 · Contact — Екран 2 з 4"}, {"src": "screens/bryhel-flow/07-contact--s03.jpg", "cap": "07 · Contact — Екран 3 з 4"}, {"src": "screens/bryhel-flow/07-contact--s04.jpg", "cap": "07 · Contact — Екран 4 з 4"}, {"src": "screens/bryhel-flow/08-mobile-home--s01.jpg", "cap": "08 · Мобільна версія — Екран 1 з 4"}, {"src": "screens/bryhel-flow/08-mobile-home--s02.jpg", "cap": "08 · Мобільна версія — Екран 2 з 4"}, {"src": "screens/bryhel-flow/08-mobile-home--s03.jpg", "cap": "08 · Мобільна версія — Екран 3 з 4"}, {"src": "screens/bryhel-flow/08-mobile-home--s04.jpg", "cap": "08 · Мобільна версія — Екран 4 з 4"}, {"src": "screens/bryhel-flow/09-mobile-menu.jpg", "cap": "09 · Мобільне меню — Меню відкрите"}];
+  const lb = document.getElementById('lb'), img = lb.querySelector('img'), cap = lb.querySelector('.cap');
+  let cur = 0;
+  function show(i) { cur = (i + FRAMES.length) % FRAMES.length; img.src = FRAMES[cur].src; img.alt = FRAMES[cur].cap; cap.innerHTML = FRAMES[cur].cap + '<small>' + (cur + 1) + ' / ' + FRAMES.length + '</small>'; lb.classList.add('open'); }
+  document.querySelectorAll('.frame').forEach(b => b.addEventListener('click', () => show(+b.dataset.i)));
+  lb.querySelector('.prev').onclick = () => show(cur - 1);
+  lb.querySelector('.next').onclick = () => show(cur + 1);
+  lb.querySelector('.close').onclick = () => lb.classList.remove('open');
+  lb.addEventListener('click', e => { if (e.target === lb) lb.classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (!lb.classList.contains('open')) return;
+    if (e.key === 'ArrowRight') show(cur + 1); else if (e.key === 'ArrowLeft') show(cur - 1); else if (e.key === 'Escape') lb.classList.remove('open'); });
+</script>
+</body>
+</html>
