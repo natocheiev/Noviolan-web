@@ -244,7 +244,12 @@ html.intro-on .hero .rv { opacity: 0; transform: translateY(24px); }
 .arches-row.is-dragging { cursor: grabbing; }
 .arch { width: 25vw; min-width: 260px; height: 29vw; min-height: 300px; background: var(--arch); border: 1px solid var(--ink); border-radius: 12.5vw 12.5vw 10px 10px / 12.5vw 12.5vw 10px 10px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 0 2vw 2.2vw; gap: 1.6vw; font-size: 16px; }
 .arch .gen { width: 62%; aspect-ratio: 4/5; border-radius: 999px 999px 8px 8px; }
-.arch-img { display: block; width: 62%; height: auto; aspect-ratio: 4/5; object-fit: cover; border-radius: 999px 999px 8px 8px; pointer-events: none; }
+/* Foto füllt den ganzen Bogen, ohne Rahmen; Titel hell auf einem weichen dunklen Verlauf unten, gut lesbar */
+.arch:has(.arch-img) { position: relative; overflow: hidden; border: 0; background: var(--ink); isolation: isolate; }
+.arch-img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.arch:has(.arch-img)::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(to top, rgba(var(--ink-rgb), .82) 0%, rgba(var(--ink-rgb), .45) 26%, rgba(var(--ink-rgb), 0) 52%); }
+.arch:has(.arch-img) h3 { color: #fff; text-shadow: 0 1px 18px rgba(var(--ink-rgb), .45); }
 .arch .gen::after { font-size: 9.5px; }
 .arch h3 { font: 400 clamp(26px, 2.3vw, 40px)/1.05 var(--serif); letter-spacing: -.01em; margin: 0; text-align: center; min-height: 2.2em; display: flex; align-items: center; }
 
@@ -301,6 +306,16 @@ html.intro-on .hero .rv { opacity: 0; transform: translateY(24px); }
 .r-img { position: absolute; left: 50%; top: 0; width: 32vw; height: 100%; margin-left: -16vw; display: grid; place-items: center; transition: transform 1.2s var(--xo); will-change: transform; }
 .r-img .gen { width: 13vw; aspect-ratio: 3/4; border-radius: 999px 999px 18px 18px; box-shadow: 0 30px 40px -30px rgba(var(--ink-rgb),.4); }
 .r-img .gen::after { font-size: 9.5px; }
+/* Zutaten als freigestellte „3D-Objekte“: Perspektive + langsames Drehen/Schweben, Neigung zur Maus,
+   Schatten wandert gegenläufig, Glanzlicht (auf die Bildform maskiert) gleitet mit der Drehung, Bodenschatten atmet mit */
+.ing3d { --rx: 0deg; --ry: 0deg; --fy: 0px; --lx: 50%; position: relative; width: 27vw; height: 23vw; margin-top: -3vw; display: grid; place-items: center; perspective: 900px; }
+.ing3d .ing, .ing3d .ing-sheen { position: absolute; inset: 0; width: 100%; height: 100%; transform: translateY(var(--fy)) rotateX(var(--rx)) rotateY(var(--ry)); transform-style: preserve-3d; will-change: transform; }
+.ing3d .ing { object-fit: contain; pointer-events: none; user-select: none;
+  filter: drop-shadow(calc(var(--ry) * -.9) calc(18px + var(--rx) * .9) 22px rgba(var(--ink-rgb), .28)) drop-shadow(0 4px 6px rgba(var(--ink-rgb), .12)); }
+.ing3d .ing-sheen { pointer-events: none; mix-blend-mode: soft-light; opacity: .75;
+  background: linear-gradient(105deg, transparent 0%, transparent calc(var(--lx) - 18%), rgba(255,255,255,.95) var(--lx), transparent calc(var(--lx) + 18%), transparent 100%);
+  -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
+.ing3d .ing-floor { position: absolute; left: 18%; right: 18%; bottom: -3%; height: 7%; border-radius: 50%; background: radial-gradient(closest-side, rgba(var(--ink-rgb), .22), transparent); filter: blur(6px); transform: scaleX(calc(1 - var(--fy) / 60px)); opacity: calc(.9 + var(--fy) / 40px); }
 .r-lbls { position: relative; height: 1.3em; margin-top: 4vw; font: 400 clamp(40px, 4.6vw, 78px)/1.3 var(--serif); letter-spacing: -.01em; --pw: 4em; }
 .lbl-a, .lbl-b { position: absolute; inset: 0; }
 .lbl { position: absolute; left: 50%; top: 0; width: 33.333%; margin-left: -16.666%; text-align: center; white-space: nowrap; transition: transform 1.2s var(--xo); }
@@ -339,6 +354,7 @@ html.intro-on .hero .rv { opacity: 0; transform: translateY(24px); }
 .easy-side { position: sticky; top: 110px; }
 .easy .h2 { font-size: clamp(50px, 5.8vw, 104px); line-height: .98; letter-spacing: -.01em; }
 .easy-media { margin-top: 44px; width: min(100%, 440px); aspect-ratio: 4/3; border-radius: 6px; }
+.easy-video { display: block; width: min(100%, 360px); height: auto; aspect-ratio: 9/16; object-fit: cover; border-radius: max(6px, .5vw); background: var(--cream); box-shadow: 0 30px 60px -40px rgba(var(--ink-rgb), .45); }
 .steps { list-style: none; margin: 0; padding: 0; }
 .steps li { display: grid; grid-template-columns: 90px 1fr; padding: 0 0 70px; }
 .steps .n { font: 500 clamp(26px, 2.2vw, 36px)/1.2 var(--sans); padding-bottom: 22px; border-bottom: 1px solid var(--ink); }
@@ -346,7 +362,17 @@ html.intro-on .hero .rv { opacity: 0; transform: translateY(24px); }
 .steps p { grid-column: 2; margin: 30px 0 0; max-width: 26em; font-size: 17px; line-height: 1.6; color: var(--soft); }
 
 /* ====== TZ 15: Bestellung – Text links, Produkt Mitte, Formular rechts; Rabatt als Stern (wie Arteolin) ====== */
-.buy { padding: 120px 0 150px; overflow: hidden; }
+.buy { position: relative; padding: 120px 0 150px; overflow: hidden; isolation: isolate; }
+/* Hintergrund: Produktfoto scharf in der Mitte (zwischen Text und Formular), ringsum dieselbe Szene weichgezeichnet
+   (vorab gespiegelt erweitert + geblurrt, gleicher Maßstab → kein Doppelbild) und leicht mit der Sektionsfarbe überzogen */
+.buy > .wrap { position: relative; z-index: 1; }
+.buy-bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; background: inherit; pointer-events: none; }
+.bb { position: absolute; left: 0; top: 0; width: 5072px; height: 3741px; transform-origin: 0 0; }
+.bb-blur { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bb-tint { position: absolute; inset: 0; background: color-mix(in srgb, var(--sand-top), var(--sand-bot)); opacity: .4; }
+.bb-sharp { position: absolute; left: 1700px; top: 1400px; width: 1672px; height: 941px; max-width: none;
+  -webkit-mask: linear-gradient(90deg, transparent 13%, #000 25%, #000 77%, transparent 89%), linear-gradient(transparent 16%, #000 30%, #000 84%, transparent 99%);
+  -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent 13%, #000 25%, #000 77%, transparent 89%), linear-gradient(transparent 16%, #000 30%, #000 84%, transparent 99%); mask-composite: intersect; }
 .buy-grid { display: grid; grid-template-columns: 1fr .9fr 1.1fr; gap: 3.5vw; align-items: center; }
 .buy .h2 { font-size: clamp(56px, 5.6vw, 104px); line-height: .98; }
 .buy-sub { font: 400 clamp(24px, 2vw, 34px)/1.15 var(--serif); margin: 16px 0 38px; }
@@ -355,7 +381,7 @@ html.intro-on .hero .rv { opacity: 0; transform: translateY(24px); }
 .perks .pi { width: 48px; height: 48px; border: 1px solid var(--ink); border-radius: 50%; display: grid; place-items: center; }
 .perks .pi svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
 .buy-prod { position: relative; display: grid; place-items: end center; aspect-ratio: 4/5; padding-bottom: 12%; }
-.buy-prod::before { content: ""; position: absolute; inset: 0 6%; border-radius: 999px 999px 8px 8px; background: var(--arch); }
+.buy-prod.old::before { content: ""; position: absolute; inset: 0 6%; border-radius: 999px 999px 8px 8px; background: var(--arch); }
 .buy-prod img { position: relative; width: 128%; max-width: none; height: auto; filter: drop-shadow(0 34px 30px rgba(var(--ink-rgb),.22)); }
 .buy .order { position: relative; margin: 70px 0 0; max-width: none; }
 .buy .sum dt { white-space: nowrap; } .buy .sum dd { white-space: nowrap; }
@@ -399,6 +425,7 @@ html.intro-on .hero .rv { opacity: 0; transform: translateY(24px); }
   .r-imgs { height: 70vw; }
   .r-img { width: 60vw; margin-left: -30vw; }
   .r-img .gen { width: 34vw; }
+  .ing3d { width: 46vw; height: 40vw; margin-top: 0; }
   .r-lbls { font-size: 36px; }
   .lbl { width: 70%; margin-left: -35%; }
   .range-stage .circ { width: 48px; height: 48px; top: 35vw; margin-top: -24px; }
@@ -410,7 +437,7 @@ html.intro-on .hero .rv { opacity: 0; transform: translateY(24px); }
   .wish-media { width: 56vw; }
   .rev-grid { grid-template-columns: 1fr; padding: 0 20px; }
   .easy-grid, .buy-grid { grid-template-columns: 1fr; }
-  .buy-prod { order: -1; max-width: 340px; margin: 0 auto; }
+  .buy-prod { order: -1; width: 100%; max-width: 420px; aspect-ratio: 5/4; padding: 0; margin: 0 auto 10px; }
   .star { top: -64px; right: -6px; width: 104px; }
   .buy-grid { grid-template-columns: minmax(0, 1fr); }
   .buy .sum dt, .buy .sum dd { white-space: normal; }
@@ -585,13 +612,13 @@ html.intro-on .hero .rv { opacity: 0; transform: translateY(24px); }
   <div class="range-stage" aria-roledescription="carousel" aria-label="Összetevők">
     <button class="circ prev" type="button" aria-label="Előző összetevő"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
     <div class="r-imgs" aria-hidden="true">
-      <div class="r-img"><div class="gen" data-gen="Kép TBD · csiga-kivonat"></div></div>
-      <div class="r-img"><div class="gen" data-gen="Kép TBD · firenzei írisz"></div></div>
-      <div class="r-img"><div class="gen" data-gen="Kép TBD · hamamelis"></div></div>
-      <div class="r-img"><div class="gen" data-gen="Kép TBD · aloe"></div></div>
-      <div class="r-img"><div class="gen" data-gen="Kép TBD · pantenol"></div></div>
-      <div class="r-img"><div class="gen" data-gen="Kép TBD · cink"></div></div>
-      <div class="r-img"><div class="gen" data-gen="Kép TBD · allantoin"></div></div>
+      <div class="r-img"><div class="ing3d" style="--m:url(assets/ingredients/csiga.webp)"><i class="ing-floor"></i><img class="ing" src="assets/ingredients/csiga.webp" alt="Csiga-kivonat" loading="lazy" draggable="false"><i class="ing-sheen"></i></div></div>
+      <div class="r-img"><div class="ing3d" style="--m:url(assets/ingredients/irisz.webp)"><i class="ing-floor"></i><img class="ing" src="assets/ingredients/irisz.webp" alt="Firenzei írisz" loading="lazy" draggable="false"><i class="ing-sheen"></i></div></div>
+      <div class="r-img"><div class="ing3d" style="--m:url(assets/ingredients/hamamelis.webp)"><i class="ing-floor"></i><img class="ing" src="assets/ingredients/hamamelis.webp" alt="Hamamelis" loading="lazy" draggable="false"><i class="ing-sheen"></i></div></div>
+      <div class="r-img"><div class="ing3d" style="--m:url(assets/ingredients/aloe.webp)"><i class="ing-floor"></i><img class="ing" src="assets/ingredients/aloe.webp" alt="Aloe" loading="lazy" draggable="false"><i class="ing-sheen"></i></div></div>
+      <div class="r-img"><div class="ing3d" style="--m:url(assets/ingredients/pantenol.webp)"><i class="ing-floor"></i><img class="ing" src="assets/ingredients/pantenol.webp" alt="Pantenol" loading="lazy" draggable="false"><i class="ing-sheen"></i></div></div>
+      <div class="r-img"><div class="ing3d" style="--m:url(assets/ingredients/cink.webp)"><i class="ing-floor"></i><img class="ing" src="assets/ingredients/cink.webp" alt="Cink" loading="lazy" draggable="false"><i class="ing-sheen"></i></div></div>
+      <div class="r-img"><div class="ing3d" style="--m:url(assets/ingredients/allantoin.webp)"><i class="ing-floor"></i><img class="ing" src="assets/ingredients/allantoin.webp" alt="Allantoin" loading="lazy" draggable="false"><i class="ing-sheen"></i></div></div>
     </div>
     <div class="r-lbls">
       <div class="lbl-a" aria-live="polite">
@@ -651,9 +678,9 @@ html.intro-on .hero .rv { opacity: 0; transform: translateY(24px); }
   <h2 class="h2 split flip">Rólunk beszélnek</h2>
   <div class="rev-grid">
     <div class="rev-photo rv">
-      <div class="ri"><img src="assets/users/user-1.jpg" alt="Vásárlói fotó: Noviolan krém" loading="lazy"></div>
-      <div class="ri"><img src="assets/users/user-2.jpg" alt="Vásárlói fotó: Noviolan krém" loading="lazy"></div>
-      <div class="ri"><img src="assets/users/user-3.jpg" alt="Vásárlói fotó: Noviolan krém" loading="lazy"></div>
+      <div class="ri"><img src="assets/users/user-1.jpg" alt="Vásárlói fotó: Noviolan krém" loading="lazy" style="object-position:50% 52%"></div>
+      <div class="ri"><img src="assets/users/user-2.jpg" alt="Vásárlói fotó: Noviolan krém" loading="lazy" style="object-position:50% 37%"></div>
+      <div class="ri"><img src="assets/users/user-3.jpg" alt="Vásárlói fotó: Noviolan krém" loading="lazy" style="object-position:50% 50%"></div>
     </div>
     <div class="rev-side rv">
       <div class="rev-nav"><button class="circ sm prev" type="button" aria-label="Előző vélemény"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><span class="rev-line"><span></span></span><button class="circ sm next" type="button" aria-label="Következő vélemény"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
@@ -671,7 +698,7 @@ html.intro-on .hero .rv { opacity: 0; transform: translateY(24px); }
   <div class="wrap easy-grid">
     <div class="easy-side">
       <h2 class="h2 rv">A tudomány az Ön <mark>szépségének</mark> szolgálatában</h2>
-      <div class="gen easy-media rv" data-gen="Videó TBD · a hatóanyagok behatolnak a bőrbe"></div>
+      <video class="easy-media easy-video rv" src="assets/video/penetrate.mp4" poster="assets/video/penetrate.jpg" muted playsinline loop autoplay preload="metadata" width="720" height="1280" aria-label="A hatóanyagok behatolnak a bőrbe"></video>
     </div>
     <ol class="steps">
       <li class="rv"><span class="n">1</span><h3>Első használat</h3><p>Nő a hidratáltsági szint, és megmarad a sejtek belsejében a természetes nedvességegyensúly. Hosszabb ideig tart a bőr kellemes, puha érzése, eltűnik a szárazság és a feszülés.</p></li>
@@ -684,6 +711,7 @@ html.intro-on .hero .rv { opacity: 0; transform: translateY(24px); }
 
 <!-- TZ 15: Bestellung – Formular, Preis, Rabatt, Vorteile. Preise aus dem Beispielbild im TZ (dort „nur orientierend“) → vom Kunden bestätigen lassen -->
 <section class="buy sand" id="rendeles">
+  <div class="buy-bg"><div class="bb"><img class="bb-blur" src="assets/photos/buy-scene-blur.jpg" alt="" loading="lazy"><i class="bb-tint"></i><img class="bb-sharp" src="assets/photos/buy-scene.jpg" alt="Noviolan Age Expert multivitaminos arckrém – tégely és doboz" loading="lazy" width="1672" height="941"></div></div>
   <div class="wrap buy-grid">
     <div class="buy-text rv">
       <h2 class="h2">Az idő feletti <mark>fölény</mark></h2>
@@ -695,7 +723,7 @@ html.intro-on .hero .rv { opacity: 0; transform: translateY(24px); }
         <li><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 8c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 16h18"/></svg></span><span>a ráncok és a mimikai redők csökkentése.</span></li>
       </ul>
     </div>
-    <div class="buy-prod rv"><img src="assets/crops/jar-box.png" alt="Noviolan Age Expert multivitaminos arckrém – tégely és doboz" loading="lazy"></div>
+    <div class="buy-prod" aria-hidden="true"></div>
     <form class="order rv" id="order-form" novalidate>
       <div class="star" aria-label="50% kedvezmény"><svg viewBox="0 0 200 200" aria-hidden="true"><polygon points="100.0,0.0 115.1,14.3 134.2,6.0 143.5,24.7 164.3,23.4 166.6,44.1 186.6,50.0 181.8,70.2 198.5,82.6 187.0,100.0 198.5,117.4 181.8,129.8 186.6,150.0 166.6,155.9 164.3,176.6 143.5,175.3 134.2,194.0 115.1,185.7 100.0,200.0 84.9,185.7 65.8,194.0 56.5,175.3 35.7,176.6 33.4,155.9 13.4,150.0 18.2,129.8 1.5,117.4 13.0,100.0 1.5,82.6 18.2,70.2 13.4,50.0 33.4,44.1 35.7,23.4 56.5,24.7 65.8,6.0 84.9,14.3"/></svg><span aria-hidden="true">−50%<small>KEDVEZMÉNY</small></span></div>
       <label class="field"><span class="sr">Név</span><input name="nev" autocomplete="name" placeholder="Teljes név*" required></label>
@@ -746,6 +774,7 @@ html.intro-on .hero .rv { opacity: 0; transform: translateY(24px); }
   vBtns.forEach(b => b.addEventListener('click', () => { setV(b.dataset.set, true); heroSrc(b.dataset.set); }));
   heroSrc(root.getAttribute('data-v'));
   if (heroVid && matchMedia('(prefers-reduced-motion: reduce)').matches) { heroVid.removeAttribute('autoplay'); heroVid.pause(); }
+  $$('.easy-video').forEach(v => { if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); } });
   const wishVid = $('.wish-video');
   if (wishVid && matchMedia('(prefers-reduced-motion: reduce)').matches) { wishVid.removeAttribute('autoplay'); wishVid.pause(); }
 
@@ -899,6 +928,36 @@ html.intro-on .hero .rv { opacity: 0; transform: translateY(24px); }
   addEventListener('resize', () => rGo(rIdx));
   rGo(0); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) rAuto();
   document.fonts && document.fonts.ready.then(() => rGo(rIdx));
+  // Bestell-Hintergrund: Produkt (Mitte im Foto bei 825/570, Breite ~850 px) auf die mittlere Spalte legen
+  const buyBox = $('.buy'), buySlot = $('.buy-prod'), bb = $('.bb');
+  function placeBuyBg() {
+    if (!buyBox || !buySlot || !bb) return;
+    const b = buyBox.getBoundingClientRect(), r = buySlot.getBoundingClientRect();
+    const sc = Math.min(r.width * 1.12, innerWidth * .9) / 850;
+    const cx = r.left - b.left + r.width / 2, cy = r.top - b.top + r.height * .55;
+    bb.style.transform = `translate(${(cx - (1700 + 825) * sc).toFixed(1)}px, ${(cy - (1400 + 570) * sc).toFixed(1)}px) scale(${sc.toFixed(4)})`;
+  }
+  placeBuyBg(); addEventListener('resize', placeBuyBg); addEventListener('load', placeBuyBg);
+  // 3D-Wirkung: jedes Objekt dreht sich langsam hin und her und schwebt; die Maus kippt alle leicht mit
+  const ing3d = $$('.ing3d');
+  if (ing3d.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let px = 0, py = 0, tx = 0, ty = 0, iVis = false;
+    rStage.addEventListener('pointermove', e => { const r = rStage.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width * 2 - 1; ty = (e.clientY - r.top) / r.height * 2 - 1; });
+    rStage.addEventListener('pointerleave', () => { tx = 0; ty = 0; });
+    new IntersectionObserver(es => { iVis = es[0].isIntersecting; }).observe(rStage);
+    (function iLoop(t) {
+      requestAnimationFrame(iLoop);
+      if (!iVis) return;
+      const s = t / 1000; px += (tx - px) * .06; py += (ty - py) * .06;
+      ing3d.forEach((el, k) => {
+        const ry = Math.sin(s * .55 + k * 1.3) * 16 + px * 18, rx = Math.cos(s * .45 + k) * 5 - py * 12, fy = Math.sin(s * .9 + k * .8) * 9;
+        el.style.setProperty('--ry', ry.toFixed(2) + 'deg');
+        el.style.setProperty('--rx', rx.toFixed(2) + 'deg');
+        el.style.setProperty('--fy', fy.toFixed(1) + 'px');
+        el.style.setProperty('--lx', (50 - ry * 2.6).toFixed(1) + '%');
+      });
+    })(0);
+  }
 
   /* ---- TZ 13: Bewertungen ---- */
   /* Wie bryhel.com/services (sliderServices.js): Dauer 1.6s expo.inOut, Autoplay 4s,
