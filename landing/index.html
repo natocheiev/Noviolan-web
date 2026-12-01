@@ -195,8 +195,8 @@ html.intro-on .hero .rv { opacity: 0; transform: translateY(24px); }
 .sec { padding: 130px 0; }
 .about { display: grid; grid-template-columns: 1fr 1fr; gap: 90px; align-items: center; }
 .about-media { position: relative; height: 560px; }
-.about-media .tall { position: absolute; left: 0; top: 0; width: 64%; height: 82%; border-radius: 6px; }
-.about-media .small { position: absolute; left: 50%; bottom: 0; width: 38%; height: 50%; object-fit: cover; border-radius: 6px; box-shadow: 0 20px 40px -24px rgba(var(--ink-rgb),.5); }
+.about-media .tall { position: absolute; left: 0; top: 0; width: 64%; height: 82%; border-radius: 6px; object-fit: cover; }
+.about-media .small { position: absolute; left: 37%; bottom: 0; width: 57%; height: 68%; object-position: 50% 60%; object-fit: cover; border-radius: 6px; box-shadow: 0 20px 40px -24px rgba(var(--ink-rgb),.5); }
 .about .h2 { margin-bottom: 30px; }
 
 /* ====== TZ 5b: Stadien – wie bryhel.com „A process that guarantees success“:
@@ -229,6 +229,11 @@ html.intro-on .hero .rv { opacity: 0; transform: translateY(24px); }
 .statement { display: grid; grid-template-columns: 2fr 1fr; gap: 6vw; align-items: center; min-height: 92vh; }
 .statement .h2 { font-size: clamp(42px, 4.8vw, 84px); line-height: 1.02; letter-spacing: -.01em; }
 .smear { aspect-ratio: 1; border-radius: 48% 52% 38% 62% / 56% 40% 60% 44%; }
+.has-drops { position: relative; overflow: hidden; overflow: clip; }
+.drops { position: absolute; right: 0; top: 50%; transform: translateY(-50%); height: min(86vh, 840px); pointer-events: none; user-select: none; }
+.drops img { display: block; height: 100%; width: auto; }
+/* TZ 6: freigestellter Cremeabstrich mit eigenem Schatten, liegt direkt auf dem Seitenhintergrund */
+.smear-img { display: block; width: 125%; max-width: none; height: auto; margin-right: -25%; pointer-events: none; user-select: none; }
 
 /* ====== TZ 7 + 10: Bögen wie bryhel.com „Our Products“ – Titel hinter den Bögen,
    Reihe läuft beim Scrollen seitwärts ====== */
@@ -269,6 +274,7 @@ html.intro-on .hero .rv { opacity: 0; transform: translateY(24px); }
 .rv.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   .rv { opacity: 1; transform: none; transition: none; }
+  .flip .c { opacity: 1; transform: none; transition: none; }
   .ticker .tk { animation: none; }
   .star { opacity: 1; } .order.in .star { animation: none; }
   html { scroll-behavior: auto; }
@@ -322,6 +328,7 @@ html.intro-on .hero .rv { opacity: 0; transform: translateY(24px); }
 .wish-top { top: 13vh; } .wish-bot { bottom: 9vh; z-index: 2; }
 .wish-media { position: relative; z-index: 1; width: 24vw; aspect-ratio: 1; will-change: transform; }
 .wish-media .gen { width: 100%; height: 100%; }
+.wish-video { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: max(6px, .5vw); background: var(--beige); }
 
 /* ====== TZ 14: Wirkung in Etappen wie bryhel.com „Make your manufacturing process easy“ ====== */
 .easy { background: var(--peach); padding: 120px 0 140px; }
@@ -366,15 +373,21 @@ html.intro-on .hero .rv { opacity: 0; transform: translateY(24px); }
 .reviews { padding: 120px 0 140px; }
 .reviews .h2 { text-align: center; font-size: clamp(56px, 7vw, 120px); letter-spacing: -.01em; margin-bottom: 70px; }
 .rev-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 5vw; align-items: start; max-width: var(--wrap); margin: 0 auto; padding: 0 64px; }
-.rev-photo { position: relative; aspect-ratio: 4/4.4; background: var(--cream); overflow: hidden; }
-.rev-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.04); transition: opacity .8s ease, transform 1.2s var(--ease); }
-.rev-photo img.on { opacity: 1; transform: none; }
+/* wie bryhel.com/services: Bildbox mit 0.5vw-Radius, Slides schieben sich seitlich, Bild darin gegenläufig (Parallaxe) + Zoom 1.2→1 */
+.rev-photo { position: relative; aspect-ratio: 4/4.4; background: var(--cream); overflow: hidden; border-radius: max(6px, .5vw); isolation: isolate; }
+.rev-photo .ri { position: absolute; inset: 0; overflow: hidden; visibility: hidden; will-change: transform; }
+.rev-photo .ri.on { visibility: visible; }
+.rev-photo .ri img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; will-change: transform; }
+/* Titel: Zeichen klappen aus der Tiefe auf (rotateY -90° / z -300 → 0), 1s expo.out, 0.03s Versatz */
+.flip .w { perspective: 1000px; }
+.flip .c { opacity: 0; transform: translate3d(0, 0, -300px) rotateY(-90deg); transform-origin: 0% 50%; transition: opacity 1s cubic-bezier(.16,1,.3,1), transform 1s cubic-bezier(.16,1,.3,1); will-change: opacity, transform; }
+.flip.in .c { opacity: 1; transform: none; }
 .rev-nav { display: flex; align-items: center; gap: 18px; margin-bottom: 50px; }
-.rev-line { flex: 1; height: 1px; background: rgba(var(--ink-rgb),.25); position: relative; }
-.rev-line span { position: absolute; left: 0; top: 0; height: 1px; background: var(--ink); width: 25%; transition: width .6s var(--ease); }
+.rev-line { flex: 1; height: 2px; background: rgba(var(--ink-rgb),.1); position: relative; overflow: hidden; }
+.rev-line span { position: absolute; inset: 0; background: var(--ink); transform: scaleX(0); transform-origin: 0% 50%; }
 .rev-texts { display: grid; }
-.rev-texts blockquote { grid-area: 1 / 1; margin: 0; opacity: 0; transform: translateY(14px); transition: opacity .6s, transform .6s; pointer-events: none; }
-.rev-texts blockquote.on { opacity: 1; transform: none; pointer-events: auto; }
+.rev-texts blockquote { grid-area: 1 / 1; margin: 0; opacity: 0; transition: opacity 1.6s cubic-bezier(.87,0,.13,1); pointer-events: none; }
+.rev-texts blockquote.on { opacity: 1; pointer-events: auto; }
 .rev-texts h3 { font: 400 clamp(28px, 2.3vw, 40px)/1.05 var(--serif); letter-spacing: -.01em; margin: 0 0 22px; max-width: 18em; }
 .rev-texts p { font-size: 14.5px; line-height: 1.6; margin: 0 0 12px; max-width: 34em; color: var(--soft); }
 .rev-texts cite { display: block; margin-top: 20px; font-style: normal; font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
@@ -419,10 +432,13 @@ html.intro-on .hero .rv { opacity: 0; transform: translateY(24px); }
   .hero-video { height: auto; width: 100%; }
     .sec { padding: 90px 0; }
   .about-media { height: 420px; }
-  .statement { min-height: 0; padding: 90px 0; }
+  .statement { min-height: 0; padding-top: 90px; padding-bottom: 90px; }
   .innov-grid { margin-top: 32px; }
   .arches-sec .big { white-space: normal; }
   .smear { max-width: 320px; }
+  .smear-img { width: 100%; max-width: 420px; margin: 0 auto; }
+  .drops { position: static; transform: none; height: auto; width: 62%; margin: 0 -20px 0 auto; }
+  .drops img { width: 100%; height: auto; }
   .process-head .l2 { padding-left: .6em; }
   .process-sticky { padding: 90px 0 80px; gap: 40px; }
   .process-head { flex-direction: column; align-items: flex-start; }
@@ -486,8 +502,8 @@ html.intro-on .hero .rv { opacity: 0; transform: translateY(24px); }
 <section class="sec sand" id="termek">
   <div class="wrap about">
     <div class="about-media rv">
-      <div class="gen tall" data-gen="Kép TBD · krémtextúra"></div>
-      <img class="small" src="assets/photos/DSC09985.jpg" alt="Noviolan krém" loading="lazy">
+      <img class="tall" src="assets/photos/cream-texture.jpg" alt="Noviolan krém textúrája" loading="lazy">
+      <img class="small" src="assets/photos/scene-jar-box.jpg" alt="Noviolan krém tégely és doboz" loading="lazy">
     </div>
     <div>
       <h2 class="h2 rv">Minimális gondozás – maximális eredmény</h2>
@@ -517,7 +533,7 @@ html.intro-on .hero .rv { opacity: 0; transform: translateY(24px); }
 <section class="sand">
   <div class="wrap statement">
     <h2 class="h2 rv">Igen, a kozmetikumok képesek ellensúlyozni ezeket a folyamatokat. A <mark>Noviolan krém</mark> pedig minden egyes szakaszban észrevehetően javíthatja a bőre állapotát.</h2>
-    <div class="gen smear rv" data-gen="Kép TBD · krémkenet"></div>
+    <img class="smear-img rv" src="assets/photos/cream-smear.webp" alt="Noviolan krém kenet" width="1096" height="1100" loading="lazy">
   </div>
 </section>
 
@@ -552,11 +568,11 @@ html.intro-on .hero .rv { opacity: 0; transform: translateY(24px); }
   </div>
 </section>
 
-<!-- TZ 9 -->
-<section class="sand">
+<!-- TZ 9: freigestellte Cremetropfen mit eigenem Schatten, randabfallend rechts -->
+<section class="sand has-drops">
   <div class="wrap statement">
     <h2 class="h2 rv">Mindezt <mark>könnyű, koncentrált</mark> formában, amely azonnal beszívódik a bőrbe, anélkül, hogy zsíros vagy ragadós érzetet hagyna maga után.</h2>
-    <div class="gen smear rv" data-gen="Kép TBD · krémkenet"></div>
+    <div class="drops" aria-hidden="true"><img class="rv" src="assets/photos/cream-drops.webp" alt="" width="596" height="921" loading="lazy"></div>
   </div>
 </section>
 
@@ -622,19 +638,19 @@ html.intro-on .hero .rv { opacity: 0; transform: translateY(24px); }
 <section class="wish">
   <div class="wish-sticky">
     <h2 class="wish-top">Változtassa meg bőrét<br>egyetlen termék segítségével</h2>
-    <div class="wish-media"><div class="gen" data-gen="Videó TBD · krém keverése"></div></div>
+    <div class="wish-media"><video class="wish-video" src="assets/video/apply.mp4" poster="assets/video/apply.jpg" muted playsinline loop autoplay preload="metadata" aria-label="Nő krémet visz fel a szem alatti bőrre"></video></div>
     <h2 class="wish-bot">Kezdje el a tanfolyamot még ma</h2>
   </div>
 </section>
 
 <!-- TZ 13: Bewertungen (wie bryhel.com „Concept &amp; Design“). Fotos: Kundenordner „User photo“. Texte nur echte Bewertungen (UWG) → TBD -->
 <section class="reviews sand" id="velemenyek">
-  <h2 class="h2 rv">Rólunk beszélnek</h2>
+  <h2 class="h2 split flip">Rólunk beszélnek</h2>
   <div class="rev-grid">
     <div class="rev-photo rv">
-      <img src="assets/users/user-1.jpg" alt="Vásárlói fotó: Noviolan krém" loading="lazy">
-      <img src="assets/users/user-2.jpg" alt="Vásárlói fotó: Noviolan krém" loading="lazy">
-      <img src="assets/users/user-3.jpg" alt="Vásárlói fotó: Noviolan krém" loading="lazy">
+      <div class="ri"><img src="assets/users/user-1.jpg" alt="Vásárlói fotó: Noviolan krém" loading="lazy"></div>
+      <div class="ri"><img src="assets/users/user-2.jpg" alt="Vásárlói fotó: Noviolan krém" loading="lazy"></div>
+      <div class="ri"><img src="assets/users/user-3.jpg" alt="Vásárlói fotó: Noviolan krém" loading="lazy"></div>
     </div>
     <div class="rev-side rv">
       <div class="rev-nav"><button class="circ sm prev" type="button" aria-label="Előző vélemény"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><span class="rev-line"><span></span></span><button class="circ sm next" type="button" aria-label="Következő vélemény"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
@@ -721,12 +737,35 @@ html.intro-on .hero .rv { opacity: 0; transform: translateY(24px); }
     const base = heroVid.dataset[v === '1' ? 'grey' : 'rose'];
     if (heroVid.dataset.cur === base) return;
     heroVid.dataset.cur = base; heroVid.poster = base + '.jpg';
-    heroVid.src = base + '.mp4';
+    heroVid.src = base + '.mp4'; heroVid.playbackRate = 1;
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) heroVid.play().catch(() => {});
   }
   vBtns.forEach(b => b.addEventListener('click', () => { setV(b.dataset.set, true); heroSrc(b.dataset.set); }));
   heroSrc(root.getAttribute('data-v'));
   if (heroVid && matchMedia('(prefers-reduced-motion: reduce)').matches) { heroVid.removeAttribute('autoplay'); heroVid.pause(); }
+  const wishVid = $('.wish-video');
+  if (wishVid && matchMedia('(prefers-reduced-motion: reduce)').matches) { wishVid.removeAttribute('autoplay'); wishVid.pause(); }
+
+  /* Hero-Video: im Ruhezustand Originaltempo; beim Scrollen (hoch oder runter) beschleunigt es weich mit, bleibt aber an seinem Platz */
+  if (heroVid && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const BASE = 1, MAX_ADD = 1.2;
+    let vel = 0, lastY = scrollY, rate = BASE, vRun = false, heroOn = true;
+    heroVid.playbackRate = BASE;
+    heroVid.addEventListener('loadeddata', () => { heroVid.playbackRate = rate; });
+    new IntersectionObserver(es => { heroOn = es[0].isIntersecting; }).observe(heroVid);
+    function vStep() {
+      vel *= .88;
+      const target = BASE + Math.min(vel * .018, MAX_ADD);
+      rate += (target - rate) * .1;
+      if (Math.abs(heroVid.playbackRate - rate) > .015) heroVid.playbackRate = Math.round(rate * 100) / 100;
+      if (Math.abs(rate - BASE) > .01 || vel > .5) requestAnimationFrame(vStep);
+      else { rate = BASE; heroVid.playbackRate = BASE; vRun = false; }
+    }
+    addEventListener('scroll', () => {
+      const y = scrollY; vel += Math.abs(y - lastY); lastY = y;
+      if (heroOn && !vRun) { vRun = true; requestAnimationFrame(vStep); }
+    }, { passive: true });
+  }
   setV(root.getAttribute('data-v'), false);
 
   $('.replay').addEventListener('click', () => { const u = new URL(location); u.searchParams.delete('intro'); location.href = u; });
@@ -836,16 +875,64 @@ html.intro-on .hero .rv { opacity: 0; transform: translateY(24px); }
   document.fonts && document.fonts.ready.then(() => rGo(rIdx));
 
   /* ---- TZ 13: Bewertungen ---- */
-  const revImgs = $$('.rev-photo img'), revTxt = $$('.rev-texts blockquote'), revBar = $('.rev-line span'); let vIdx = 0;
-  function vGo(i) {
-    const n = revImgs.length; vIdx = (i + n) % n;
-    revImgs.forEach((im, k) => im.classList.toggle('on', k === vIdx));
-    revTxt.forEach((t, k) => t.classList.toggle('on', k === vIdx));
-    revBar.style.width = ((vIdx + 1) / n * 100) + '%';
+  /* Wie bryhel.com/services (sliderServices.js): Dauer 1.6s expo.inOut, Autoplay 4s,
+     Linie füllt sich während des Autoplays; beim Wechsel läuft sie voll (expo.in) und zieht sich nach rechts zurück (expo.out) */
+  const revBox = $('.rev-photo'), revSl = $$('.rev-photo .ri'), revTxt = $$('.rev-texts blockquote'), revBar = $('.rev-line span');
+  const RD = 1600, RAUTO = 4000, EIO = 'cubic-bezier(.87,0,.13,1)', EIN = 'cubic-bezier(.7,0,.84,0)', EOUT = 'cubic-bezier(.16,1,.3,1)';
+  const rReduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let vIdx = 0, vBusy = false, vProg = 0, vLast = 0, vVisible = false, vHold = false;
+  revSl[0].classList.add('on'); revTxt[0].classList.add('on');
+  function vGo(dir, to) {
+    const n = revSl.length, next = to != null ? to : (vIdx + dir + n) % n;
+    if (vBusy || next === vIdx) return;
+    vBusy = true; vHold = true;
+    const prev = vIdx, sp = revSl[prev], sn = revSl[next], par = innerWidth < 768 ? 25 : 50;
+    revTxt.forEach((t, k) => t.classList.toggle('on', k === next));
+    if (!rReduce) {
+      sn.classList.add('on');
+      const o = { duration: RD, easing: EIO, fill: 'both' };
+      sn.animate([{ transform: `translateX(${100 * dir}%)` }, { transform: 'none' }], o);
+      sn.firstElementChild.animate([{ transform: `translateX(${-par * dir}%) scale(1.2)` }, { transform: 'none' }], o);
+      sp.animate([{ transform: 'none', opacity: 1 }, { transform: `translateX(${-100 * dir}%)`, opacity: .4 }], o);
+      sp.firstElementChild.animate([{ transform: 'none' }, { transform: `translateX(${par * dir}%)` }], o);
+      // Linie: voll laufen lassen, dann nach rechts zurückziehen
+      const from = getComputedStyle(revBar).transform;
+      revBar.style.transformOrigin = '0% 50%';
+      revBar.animate([{ transform: from === 'none' ? 'scaleX(0)' : from }, { transform: 'scaleX(1)' }], { duration: RD / 2, easing: EIN, fill: 'forwards' })
+        .finished.then(() => { revBar.style.transformOrigin = '100% 50%'; return revBar.animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }], { duration: RD / 2, easing: EOUT, fill: 'forwards' }).finished; })
+        .then(a => { revBar.getAnimations().forEach(x => x.cancel()); revBar.style.transformOrigin = '0% 50%'; revBar.style.transform = 'scaleX(0)'; });
+    }
+    setTimeout(() => {
+      sp.classList.remove('on'); sp.getAnimations().concat(sp.firstElementChild.getAnimations()).forEach(a => a.cancel());
+      sn.classList.add('on'); sn.getAnimations().concat(sn.firstElementChild.getAnimations()).forEach(a => a.cancel());
+      vIdx = next; vBusy = false; vHold = false; vProg = 0; vLast = 0;
+    }, rReduce ? 0 : RD);
   }
-  $('.reviews .prev').addEventListener('click', () => vGo(vIdx - 1));
-  $('.reviews .next').addEventListener('click', () => vGo(vIdx + 1));
-  vGo(0);
+  // Autoplay nur, wenn der Abschnitt sichtbar ist
+  function vTick(t) {
+    if (vVisible && !vHold && !rReduce) {
+      if (vLast) vProg += (t - vLast) / RAUTO;
+      vLast = t;
+      revBar.style.transform = `scaleX(${Math.min(vProg, 1)})`;
+      if (vProg >= 1) vGo(1);
+    } else vLast = 0;
+    requestAnimationFrame(vTick);
+  }
+  new IntersectionObserver(es => { vVisible = es[0].isIntersecting; }, { threshold: .35 }).observe(revBox);
+  requestAnimationFrame(vTick);
+  $('.reviews .prev').addEventListener('click', () => vGo(-1));
+  $('.reviews .next').addEventListener('click', () => vGo(1));
+  // Wischen auf Touch-Geräten
+  let vx = null;
+  revBox.addEventListener('touchstart', e => { vx = e.touches[0].clientX; }, { passive: true });
+  revBox.addEventListener('touchend', e => { if (vx == null) return; const dx = e.changedTouches[0].clientX - vx; if (Math.abs(dx) > 40) vGo(dx < 0 ? 1 : -1); vx = null; }, { passive: true });
+
+  /* Titel-Zeichen klappen auf, sobald der Titel ins Bild kommt (wie bryhel.com initTitles) */
+  $$('.flip').forEach(h => {
+    $$('.c', h).forEach((c, k) => c.style.transitionDelay = (k * 30) + 'ms');
+    const fo = new IntersectionObserver(es => { if (es[0].isIntersecting) { h.classList.add('in'); fo.disconnect(); } }, { rootMargin: '0px 0px 10% 0px' });
+    fo.observe(h);
+  });
 
   /* ---- TZ 11 Parallax-Spalten + TZ 12 wachsendes Video ---- */
   const cols = $$('.who-col'), who = $('.who'), wish = $('.wish'), wishMedia = $('.wish-media');
