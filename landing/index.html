@@ -240,17 +240,20 @@ html.intro-on .hero .rv { opacity: 0; transform: translateY(24px); }
 .arches-sec { background: var(--peach); padding: 110px 0 130px; overflow: hidden; }
 .arches-sec .big { position: relative; z-index: 1; font: 400 clamp(52px, 7vw, 132px)/.95 var(--serif); letter-spacing: -.01em; margin: 0; padding: 0 20px; text-align: center; white-space: nowrap; font-size: clamp(30px, 5.6vw, 120px); }
 .arches-row { position: relative; z-index: 2; display: flex; gap: 2vw; margin-top: -.36em; font-size: clamp(52px, 7vw, 132px); padding-left: 2vw; width: max-content; will-change: transform; }
+.arches-row { cursor: grab; user-select: none; -webkit-user-select: none; touch-action: pan-y; }
+.arches-row.is-dragging { cursor: grabbing; }
 .arch { width: 25vw; min-width: 260px; height: 29vw; min-height: 300px; background: var(--arch); border: 1px solid var(--ink); border-radius: 12.5vw 12.5vw 10px 10px / 12.5vw 12.5vw 10px 10px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 0 2vw 2.2vw; gap: 1.6vw; font-size: 16px; }
 .arch .gen { width: 62%; aspect-ratio: 4/5; border-radius: 999px 999px 8px 8px; }
+.arch-img { display: block; width: 62%; height: auto; aspect-ratio: 4/5; object-fit: cover; border-radius: 999px 999px 8px 8px; pointer-events: none; }
 .arch .gen::after { font-size: 9.5px; }
 .arch h3 { font: 400 clamp(26px, 2.3vw, 40px)/1.05 var(--serif); letter-spacing: -.01em; margin: 0; text-align: center; min-height: 2.2em; display: flex; align-items: center; }
 
 /* ====== TZ 8 ====== */
 .innov .h2 { position: relative; text-align: center; font-size: clamp(56px, 8vw, 150px); line-height: .92; letter-spacing: -.01em; margin: 0 auto; max-width: 9em; }
 .innov-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1.35fr; gap: 7vw; align-items: center; margin-top: 3vw; }
-.innov-photos { width: min(100%, 300px); }
+.innov-photos { width: min(100%, 445px); }
 .innov-photos img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 6px; }
-.innov-photos img { aspect-ratio: 3/4.2; border-radius: 4px; }
+.innov-photos img { height: auto; aspect-ratio: 1000 / 1094; border-radius: 4px; }
 .innov .text { max-width: 560px; }
 
 /* ====== Cursor-Punkt wie bryhel.com ====== */
@@ -541,12 +544,12 @@ html.intro-on .hero .rv { opacity: 0; transform: translateY(24px); }
 <section class="arches-sec">
   <h2 class="big rv">MIVEL MŰKÖDIK A NOVIOLAN?</h2>
   <div class="arches-row">
-    <article class="arch"><div class="gen" data-gen="Kép TBD"></div><h3>Mimikai ráncok a szem körül</h3></article>
-    <article class="arch"><div class="gen" data-gen="Kép TBD"></div><h3>Ráncok a száj körül</h3></article>
-    <article class="arch"><div class="gen" data-gen="Kép TBD"></div><h3>Pigmentáció</h3></article>
-    <article class="arch"><div class="gen" data-gen="Kép TBD"></div><h3>Száraz bőr</h3></article>
-    <article class="arch"><div class="gen" data-gen="Kép TBD"></div><h3>Fakó bőr</h3></article>
-    <article class="arch"><div class="gen" data-gen="Kép TBD"></div><h3>Megereszkedés, ptosis</h3></article>
+    <article class="arch"><img class="arch-img" src="assets/concerns/eye-wrinkles.jpg" alt="Mimikai ráncok a szem körül" loading="lazy" draggable="false" style="object-position:50% 40%"><h3>Mimikai ráncok a szem körül</h3></article>
+    <article class="arch"><img class="arch-img" src="assets/concerns/lip-lines.jpg" alt="Ráncok a száj körül" loading="lazy" draggable="false" style="object-position:50% 45%"><h3>Ráncok a száj körül</h3></article>
+    <article class="arch"><img class="arch-img" src="assets/concerns/pigmentation.jpg" alt="Pigmentáció" loading="lazy" draggable="false" style="object-position:40% 50%"><h3>Pigmentáció</h3></article>
+    <article class="arch"><img class="arch-img" src="assets/concerns/dry-skin.jpg" alt="Száraz bőr" loading="lazy" draggable="false" style="object-position:50% 50%"><h3>Száraz bőr</h3></article>
+    <article class="arch"><img class="arch-img" src="assets/concerns/dull-skin.jpg" alt="Fakó bőr" loading="lazy" draggable="false" style="object-position:60% 45%"><h3>Fakó bőr</h3></article>
+    <article class="arch"><img class="arch-img" src="assets/concerns/ptosis.jpg" alt="Megereszkedés, ptosis" loading="lazy" draggable="false" style="object-position:50% 40%"><h3>Megereszkedés, ptosis</h3></article>
   </div>
 </section>
 
@@ -556,7 +559,7 @@ html.intro-on .hero .rv { opacity: 0; transform: translateY(24px); }
     <h2 class="h2 rv">INNOVÁCIÓK A FIATALSÁG ÉRDEKÉBEN</h2>
     <div class="innov-grid">
       <div class="innov-photos rv">
-        <img src="assets/photos/DSC09981.jpg" alt="Noviolan krém és doboz" loading="lazy">
+        <img src="assets/photos/scene-jar-box-2.jpg" alt="Noviolan krém tégely és doboz" width="1000" height="1094" loading="lazy">
       </div>
       <div class="text rv">
         <p>A Noviolan formula egy adaptív hatóanyag-bejuttatási rendszeren alapul, amelyet a bőröd változó igényeire szabva fejlesztettek ki. Az intuitív bőrápoláshoz, amelyet te magad indítasz el.</p>
@@ -823,29 +826,52 @@ html.intro-on .hero .rv { opacity: 0; transform: translateY(24px); }
   function sizeProcess() { pGo(pIdx); }
   function onProcess() {}
 
-  /* ---- Bögen: Reihe läuft beim Scrollen seitwärts ---- */
+  /* ---- Bögen: Endlos-Karussell wie bryhel.com (superCarousel.js, „Our Products“):
+     läuft ständig von selbst nach links (autoplay -2 px/Frame ≈ 120 px/s), weich nachgezogen (lerp .1),
+     mit Maus/Finger ziehbar (×2.5), horizontales Trackpad-Wischen (×0.9); zusätzlich schiebt das Seiten-Scrollen mit ---- */
   const rows = $$('.arches-row');
-  /* Bögen: Ziel aus der Scrollposition über den ganzen Durchlauf (langsamer), Bewegung weich nachgezogen */
-  const aTarget = rows.map(() => 0), aCur = rows.map(() => 0); let aRun = false;
-  function onArches() {
-    rows.forEach((row, i) => {
-      const r = row.parentElement.getBoundingClientRect();
-      const over = Math.max(0, row.scrollWidth - innerWidth + innerWidth * .04);
-      const p = clamp((innerHeight * .85 - r.top) / (innerHeight * .85 + r.height * .5), 0, 1);
-      aTarget[i] = -p * over;
+  const carousels = rows.map(row => {
+    const items = [...row.children];
+    const c = { row, items, offsets: [], wrapW: 0, target: 0, x: 0, drag: false, last: 0 };
+    c.measure = () => {
+      const gap = parseFloat(getComputedStyle(row).columnGap) || 0;
+      c.offsets = items.map(el => el.offsetLeft - items[0].offsetLeft);
+      const lastEl = items[items.length - 1];
+      c.wrapW = c.offsets[items.length - 1] + lastEl.offsetWidth + gap;
+    };
+    const wrap = (min, max, v) => { const r = max - min; return (r + (v - min) % r) % r + min; };
+    c.dispose = () => items.forEach((el, i) => {
+      const w = el.offsetWidth, sx = wrap(-w, c.wrapW - w, c.offsets[i] + c.x);
+      el.style.transform = `translate3d(${(sx - c.offsets[i]).toFixed(1)}px, 0, 0)`;
     });
-    if (!aRun) { aRun = true; requestAnimationFrame(aStep); }
-  }
-  function aStep() {
-    let moving = false;
-    rows.forEach((row, i) => {
-      const d = aTarget[i] - aCur[i];
-      aCur[i] = Math.abs(d) < .3 ? aTarget[i] : aCur[i] + d * .07;
-      if (aCur[i] !== aTarget[i]) moving = true;
-      row.style.transform = `translate3d(${aCur[i]}px, 0, 0)`;
+    const down = e => { c.drag = true; c.last = e.touches ? e.touches[0].clientX : e.clientX; row.classList.add('is-dragging'); };
+    const move = e => { if (!c.drag) return; const x = e.touches ? e.touches[0].clientX : e.clientX; c.target += (x - c.last) * 2.5; c.last = x; };
+    const up = () => { c.drag = false; row.classList.remove('is-dragging'); };
+    row.addEventListener('mousedown', down); row.addEventListener('touchstart', down, { passive: true });
+    addEventListener('mousemove', move, { passive: true }); row.addEventListener('touchmove', move, { passive: true });
+    addEventListener('mouseup', up); row.addEventListener('touchend', up, { passive: true });
+    row.addEventListener('wheel', e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) c.target -= e.deltaX * .9; }, { passive: true });
+    row.addEventListener('dragstart', e => e.preventDefault());
+    c.measure();
+    return c;
+  });
+  const aReduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let aLastY = scrollY, aLastT = 0, aVis = rows.map(() => false);
+  rows.forEach((row, i) => new IntersectionObserver(es => { aVis[i] = es[0].isIntersecting; }, { rootMargin: '200px 0px' }).observe(row.parentElement));
+  function aRender(t) {
+    const dt = aLastT ? Math.min(t - aLastT, 50) : 16.7; aLastT = t;
+    const dy = scrollY - aLastY; aLastY = scrollY;
+    carousels.forEach((c, i) => {
+      if (!aVis[i]) return;
+      if (!aReduce && !c.drag) c.target -= 2 * dt / 16.7;
+      c.target -= dy * .6;
+      c.x += (c.target - c.x) * (1 - Math.pow(.9, dt / 16.7));
+      c.dispose();
     });
-    if (moving) requestAnimationFrame(aStep); else aRun = false;
+    requestAnimationFrame(aRender);
   }
+  requestAnimationFrame(aRender);
+  function onArches() { carousels.forEach(c => c.measure()); }
 
   /* ---- TZ 10: Karussell wie bryhel.com: Bild translate(o*90%) rotate(o*15°), Text translate(o*100%), 1.2s expo-out, Autoplay ---- */
   const rImgs = $$('.r-img'), lblA = $$('.lbl-a .lbl'), lblB = $$('.lbl-b .lbl'), rl = $('.r-lbls'), rStage = $('.range-stage');
@@ -981,7 +1007,7 @@ html.intro-on .hero .rv { opacity: 0; transform: translateY(24px); }
   });
 
   let ticking = false;
-  function onScroll() { if (ticking) return; ticking = true; requestAnimationFrame(() => { onProcess(); onArches(); onExtra(); ticking = false; }); }
+  function onScroll() { if (ticking) return; ticking = true; requestAnimationFrame(() => { onProcess(); onExtra(); ticking = false; }); }
   function onResize() { sizeProcess(); onArches(); onExtra(); }
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', onResize);
