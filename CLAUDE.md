@@ -15,7 +15,7 @@
 - ✅ **З упаковки:** «Noviolan · Age Expert · Multivitamin Face Cream», 50 ml (на рендерах також 30 ml — уточнити); PAO 12M; виробник: Manufactured in the EU by the order of RSA Group SIA, Kandavas 41a, Riga, LV-1083, Latvia
 - ✅ **Активні компоненти (з упаковки):** Florentine iris root extract, Hamamelis leaf extract, Aloe leaf juice, Panthenol, Zinc, Allantoin. Містить вітамін A (Retinyl Palmitate), вітамін E (Tocopheryl Acetate), мінерали (Zn, Cu, Mg, Ca, Fe, Si — ферменти Saccharomyces)
 - ✅ **Застосування:** 2 рази на день на очищену шкіру по масажних лініях. Застереження: індивідуальна непереносимість; «Contains Vitamin A. Consider your daily intake before use.»
-- ✅ **Фото продукту:** `landing/assets/photos/` (22 фото банки й коробки на сірому тлі, тимчасові — не фінальні)
+- ✅ **Фото продукту:** `landing/img/` (DSC*.jpg — 22 фото банки й коробки на сірому тлі, тимчасові — не фінальні)
 - ❓ Ефект: що робить, за який час видно результат
 - ❓ Докази: клінічні / дерматологічні тести, сертифікати, цифри
 - ❓ Ціна, об'єм, пакети (1 / 3 / 6 шт.), знижки, підписка
@@ -82,7 +82,7 @@
 - `research/`, `research/screens/` — дослідження та скріншоти
 - `research/research.md` — зведення дослідження (кроки 03–06)
 - `research/bryhel-flow.html` — покроковий user flow по bryhel.com; скріни в `research/screens/bryhel-flow/`
-- `landing/index.html` — HTML-прототип лендінгу за ТЗ (угорською, екрани ТЗ 1–15, форма замовлення на останньому екрані ТЗ 15 `#rendeles`), окремий від ресерчу (без бічного навігатора, але є в `_nav/tree.js`); 3 версії: 1 — палітра bryhel.com, 2 — основний фон #E7BDB7, 3 — тільки #E7BDB7 і #222652 з відтінками; перемикач унизу або `?v=1|2|3`, заголовки шрифтом Roslindale Text (`landing/assets/fonts/`, наданий замовником); `?intro=0` вимикає інтро; `landing/assets/photos/` — фото продукту, `landing/assets/crops/` — кадровані, `landing/assets/users/` — фото користувачів для відгуків (з `~/Desktop/offers/Noviolan/User photo`)
+- `landing/index.html` — HTML-прототип лендінгу за ТЗ (угорською, екрани ТЗ 1–15, форма замовлення на останньому екрані ТЗ 15 `#rendeles`), окремий від ресерчу (без бічного навігатора, але є в `_nav/tree.js`); 3 версії: 1 — палітра bryhel.com, 2 — основний фон #E7BDB7, 3 — тільки #E7BDB7 і #222652 з відтінками; перемикач унизу або `?v=1|2|3`, заголовки шрифтом Roslindale Text (`landing/img/`, наданий замовником); `?intro=0` вимикає інтро; структура `landing/`: `index.html` (розмітка), `main.css` (усі стилі), `index.js` (усі скрипти, підключений у `<head>`), `img/` (усі картинки, відео, шрифт — пласко, без підпапок), `README.md`, `.gitignore`
 - `research/notes/` — нотатки досліджень (`03-competitors.md` — конкуренти, `04-matrix.md` — матриця, `05-benchmark.md` — бенчмарк, `06-patterns.md` — UX-патерни)
 - `.nojekyll` — потрібен, щоб GitHub Pages віддавав теки з `_` на початку (інакше зникне навігатор)
 - Інші теки наперед не створюються — кожна заводиться на тому кроці, коли вона знадобиться.
