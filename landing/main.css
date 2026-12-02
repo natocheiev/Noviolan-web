@@ -173,11 +173,6 @@ html.intro-on .hero .rv { opacity: 0; transform: translateY(24px); }
 
 /* ====== TZ 5a ====== */
 .sec { padding: 130px 0; }
-.about { display: grid; grid-template-columns: 1fr 1fr; gap: 90px; align-items: center; }
-.about-media { position: relative; height: 560px; }
-.about-media .tall { position: absolute; left: 0; top: 0; width: 64%; height: 82%; border-radius: 6px; object-fit: cover; }
-.about-media .small { position: absolute; left: 37%; bottom: 0; width: 57%; height: 68%; object-position: 50% 60%; object-fit: cover; border-radius: 6px; box-shadow: 0 20px 40px -24px rgba(var(--ink-rgb),.5); }
-.about .h2 { margin-bottom: 30px; }
 
 /* ====== TZ 5b: Stadien – wie bryhel.com „A process that guarantees success“:
    vertikales Scrollen bewegt die Reihe seitwärts, Ziffer rollt, Ring füllt sich ====== */
@@ -462,11 +457,10 @@ html.intro-on .hero .rv { opacity: 0; transform: translateY(24px); }
   .wrap { padding: 0 20px; }
   .bar { padding: 0 16px; }
   .hero { padding-top: 100px; }
-  .hero-grid, .about, .statement, .innov-grid { grid-template-columns: 1fr; gap: 40px; }
+  .hero-grid, .statement, .innov-grid { grid-template-columns: 1fr; gap: 40px; }
   .hero-media img { width: 130%; margin-left: -15%; }
   .hero-video { height: auto; width: 100%; }
     .sec { padding: 90px 0; }
-  .about-media { height: 420px; }
   .statement { min-height: 0; padding-top: 70px; padding-bottom: 40px; gap: 16px; }
   .innov-grid { margin-top: 32px; }
   .arches-sec .big { white-space: normal; }
